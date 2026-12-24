@@ -8,6 +8,8 @@ Very simple single-page portfolio, four looks, same content. Nothing here is dep
 | `theme-b.html` | Sketchbook |
 | `theme-c.html` | Glitch |
 | `theme-d.html` | Bento |
+| `theme-a-edit-1.html` | Kame House, wide grid with less scrolling |
+| `theme-d-edit-1.html` | Bento with mouse effects, toolkit and timeline |
 
 Edit content in `src/build.py`, then run `python3 v4/src/build.py`. Each output is one self-contained file.
 

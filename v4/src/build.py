@@ -65,6 +65,51 @@ SOCIAL = [
 ]
 
 
+# ---------------------------------------------------------------- content for the "edit 1" themes
+MAIL = "contactwithrvr@gmail.com"
+MAIL_ICON = ('<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+             'stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>')
+# (role, company, type, period, place, badge, (start year, start month) when still there)
+JOBS = [
+    ("Software Engineer", "Singularity Creditworld / Homeville Group", "Full-time", "Jun 2025 - Present", "", "HG", (2025, 6)),
+    ("Software Engineer Intern", "HN Web Marketing", "Internship", "Aug 2021 - Oct 2021 · 3 mos", "Pune · On-site", "HN", None),
+    ("Python & Django Developer Intern", "Bitlance Tech Hub Pvt Ltd", "Apprenticeship", "May 2020 - Jul 2020 · 3 mos",
+     "Amravati, Maharashtra, India · Hybrid", "BT", None),
+]
+# (id, name, tags, description, url)
+WORK = [
+    ("wa", "whatsapp-skills", "Python · Agent Skills",
+     "Give the context once, get the WhatsApp message to paste. 11 open-source Agent Skills for Claude, ChatGPT & Codex.",
+     "https://github.com/withrvr/whatsapp-skills"),
+    ("tr", "typerush", "Rust · Terminal",
+     "A terminal typing trainer with live WPM and accuracy across five modes: time, words, quote, code, and zen.",
+     "https://github.com/withrvr/typerush"),
+    ("cw", "collections-workflow", "TypeScript · FastAPI · Ollama",
+     "ERP collections reporting with exception validation and local-LLM-generated narratives via Ollama & FastAPI.",
+     "https://github.com/withrvr/collections-workflow"),
+]
+
+
+def mail_link(cls=""):
+    c = f' class="{cls}"' if cls else ""
+    return f'<a{c} href="mailto:{MAIL}" aria-label="Email" title="Email">{MAIL_ICON}<span><b>Mail</b></span></a>'
+
+
+def icon_links():
+    return "".join(f'<a href="{u}" target="_blank" rel="noopener noreferrer" aria-label="{n}" title="{n}">{icon(i)}<span><b>{n}</b></span></a>'
+                   for i, n, h, u in SOCIAL) + mail_link()
+
+
+def jobs():
+    out = ""
+    for role, co, kind, period, place, badge, start in JOBS:
+        dyn = f' · <span data-since="{start[0]}-{start[1]}"></span>' if start else ""
+        loc = f"<small>{place}</small>" if place else ""
+        out += (f'<li><i aria-hidden="true">{badge}</i><h3>{role}</h3><p>{co} · {kind}</p>'
+                f"<small>{period}{dyn}</small>{loc}</li>")
+    return f'<ol class="line">{out}</ol>'
+
+
 def a(href, inner, cls=""):
     c = f' class="{cls}"' if cls else ""
     return f'<a{c} href="{href}" target="_blank" rel="noopener noreferrer">{inner}</a>'
