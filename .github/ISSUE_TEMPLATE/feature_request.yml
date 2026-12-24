@@ -19,7 +19,7 @@ body:
     attributes:
       label: Describe the feature or improvement
       description: A clear description of what you'd like added or changed.
-      placeholder: Add a "Speaking" section that lists conference talks…
+      placeholder: Add a fourth project card…
     validations:
       required: true
   - type: dropdown
@@ -27,16 +27,15 @@ body:
     attributes:
       label: Area of the site
       options:
-        - Hero / intro
-        - About
-        - Skills
-        - Experience
-        - Projects
+        - Header / footer
+        - Hero
+        - Toolkit
         - Achievements
+        - Projects
+        - Experience
         - Education
-        - Contact
-        - Footer / navbar
-        - Build / tooling / infrastructure
+        - Side quest poster
+        - Deploy / tooling
         - Other / whole site
     validations:
       required: true

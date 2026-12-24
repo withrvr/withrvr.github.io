@@ -1,18 +1,44 @@
-# Raghav Rathi (withrvr)
+# Raghav Rathi (RiVeR / @withrvr)
 
-> Raghav Rathi (withrvr) — Backend Software Engineer. A working CRT-terminal portfolio: cat about.txt, ls projects/, grab the resume, or just play snake.
+> Software Engineer. When you focus on the good, the good gets better.
 
 - Site: https://withrvr.github.io
-- Resume: https://drive.google.com/file/d/1G1Xz8olWfLLhjHFvNIeVfRdFbflbJRkL/view?usp=sharing
-- Email: raghavrathi8855@gmail.com
-- LinkedIn: https://linkedin.com/in/withrvr
-- GitHub: https://github.com/withrvr
 - X: https://x.com/withrvr
-- Location: Mumbai, India
-- Stack: linux sql python fastapi django
-- Status: open to SDE-1/2 backend roles
+- LinkedIn: https://www.linkedin.com/in/withrvr/
+- GitHub: https://github.com/withrvr
+- Email: use the mail icon in the site header
 
-This site is a CRT-terminal simulation. Everything a browser sees is also
-reachable inside the terminal itself: try `about`, `experience`,
-`education`, `skills`, `achievements`, `projects`, `contact`,
-`resume`, or `help` for the full command list.
+## About
+
+By title, a Backend Software Engineer who started doing LLM integration and AI
+workflows. Quietly, somewhere along the way, I turned into an end to end
+Software Engineer. Frontend, cloud, DevOps and deploys, QA and testing,
+planning, architecture, implementation, manage all of it.
+
+## Toolkit
+
+Python, FastAPI, Redis, MySQL, MongoDB, AWS, Nginx, Linux, WSL, Claude Code,
+tmux, Git, LLM integration.
+
+## Experience
+
+- Software Engineer, Homeville Group / Singularity, Jun 2025 - Present, Mumbai (On-site)
+- Software Engineer Intern, HN Web Marketing, Aug 2021 - Oct 2021, Pune (On-site)
+- Python & Django Developer Intern, Bitlance Tech Hub Pvt Ltd, May 2020 - Jul 2020, Amravati (Hybrid)
+
+## Projects
+
+- [whatsapp-skills](https://github.com/withrvr/whatsapp-skills): 11 open-source Agent Skills that write WhatsApp messages from your context.
+- [typerush](https://github.com/withrvr/typerush): terminal typing trainer written in Rust.
+- [collections-workflow](https://github.com/withrvr/collections-workflow): ERP collections reporting with exception validation and local-LLM narratives.
+
+## Achievements
+
+- Global Fintech Festival 2025: recognized for the Direct Assignment and Securitization project.
+- Coding Ninjas Master Badge: top 4% on Code360.
+- LeetCode: rating 1,563 (top 30%), 400+ problems solved.
+
+## Education
+
+- B.E. Computer Engineering, Thadomal Shahani Engineering College, Mumbai, 2021 - 2025
+- Diploma, Computer Engineering, Government Polytechnic Amravati, 2018 - 2021

@@ -8,6 +8,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 v2's changelog (the Next.js build) is preserved in git history on `main`
 up to the v3 cutover commit.
 
+## [4.0.0] - 2026-12-24
+
+A new site: the v3 terminal is replaced by a small bento-grid portfolio.
+
+### Added
+
+- Single-page layout: hero with banner, draggable toolkit, achievements with
+  arrows, three project cards that open GitHub, experience timeline, education,
+  and a generative "RiVeR goes with flow" poster.
+- Header links for X, LinkedIn and mail; footer link to GitHub.
+- Profile photo as the tab icon, and a preview image for shared links.
+
+### Changed
+
+- Page title is now "Raghav Rathi ~ Software Engineer".
+- `llms.txt`, README, deploy workflow and issue and PR templates rewritten for v4.
+
+### Removed
+
+- The terminal simulation and its commands, the Snake game and themes.
+- The `/resume` redirect and resume link.
+- The personal email address from the site and `llms.txt`.
+
 ## [3.0.3] - 2026-10-26
 
 ### Changed
