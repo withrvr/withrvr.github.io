@@ -11,10 +11,10 @@ One small bento-grid page: no framework, no build step.
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The whole site: HTML, CSS, JS and images, self-contained |
+| `index.html` | The whole page: HTML, CSS and JS |
 | `llms.txt` | Plain-text mirror for AI agents, per [llmstxt.org](https://llmstxt.org) |
 | `favicon.ico` | Fallback tab icon |
-| `og.jpg` | Preview image for shared links |
+| `assets/` | Banner, profile photo, tab icons and the link preview image |
 
 ## Editing
 
@@ -23,11 +23,11 @@ in step when the content changes.
 
 - The current job's duration is calculated on every visit, so it never needs updating.
 - The "Side quest" poster is generated in the browser and changes daily.
-- The banner and profile photo are embedded in `index.html` as base64 data.
+- To change the banner or photo, replace the file in `assets/` under the same name.
 
 ## Deploy
 
-`.github/workflows/deploy.yml` publishes the four files above to GitHub Pages on
+`.github/workflows/deploy.yml` publishes the items above to GitHub Pages on
 every push to `main`.
 
 ## Credit
