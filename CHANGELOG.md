@@ -16,3 +16,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Tab title "Raghav Rathi ~ Software Engineer", profile photo as the icon, and
   a preview image for shared links.
 - `llms.txt` plain-text mirror and GitHub Pages deploy workflow.
+- Images served as files from `assets/`.
+- The poster number shows the visitor's date as day and month (DDMM).

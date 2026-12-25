@@ -1,6 +1,6 @@
 name: Deploy to GitHub Pages
 
-# Static site: index.html, llms.txt, favicon.ico and og.jpg are committed
+# Static site: index.html, llms.txt, favicon.ico and assets/ are committed
 # as-is. No build step - this just stages them and hands them to GitHub Pages.
 
 on:
@@ -28,7 +28,7 @@ jobs:
       - name: Stage site files
         run: |
           mkdir -p _site
-          cp index.html llms.txt favicon.ico og.jpg _site/
+          cp -r index.html llms.txt favicon.ico assets _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
