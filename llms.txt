@@ -17,8 +17,9 @@ planning, architecture, implementation, manage all of it.
 
 ## Toolkit
 
-Python, FastAPI, Redis, MySQL, MongoDB, AWS, Nginx, Linux, WSL, Claude Code,
-tmux, Git, LLM integration.
+Python, FastAPI, Redis, MySQL, MongoDB, AWS, Nginx, Claude Code, tmux, Git,
+LLM integration, Setup, Maintain, Monitor, Linux cloud servers, WSL local dev,
+Lot of .md, Prompting, Watching logs.
 
 ## Experience
 

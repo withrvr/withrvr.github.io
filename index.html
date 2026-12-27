@@ -62,14 +62,12 @@ h1{font-size:clamp(42px,4.8vw,66px);line-height:.95;letter-spacing:-.055em;font-
 .hero:hover .shot img{scale:1.11}
 
 /* toolkit */
-.chips{display:flex;flex-wrap:wrap;gap:10px;padding:4px 0;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding:4px 0}
 .chip{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;background:#fff;border:1px solid #00000012;box-shadow:0 4px 12px -4px #00000033;
   font-weight:600;font-size:13.5px;cursor:grab;touch-action:none;user-select:none;animation:float 6s ease-in-out infinite;translate:var(--dx,0) var(--dy,0)}
 .chip::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c)}
 .chip.drag{cursor:grabbing;position:relative;z-index:5;animation-play-state:paused}
 @keyframes float{33%{transform:translate(3px,-4px) rotate(2deg)}66%{transform:translate(-3px,3px) rotate(-2deg)}}
-.does{list-style:none}
-.does li{color:var(--dim);font-size:13.5px;padding:3px 0;border-top:1px solid #0000000f}
 
 /* achievements */
 .ach{display:flex;flex-direction:column}
@@ -196,18 +194,19 @@ footer .ico{width:14px;height:14px}
         <span class="chip" style="--c:#47a248">MongoDB</span>
         <span class="chip" style="--c:#ff9900">AWS</span>
         <span class="chip" style="--c:#009639">Nginx</span>
-        <span class="chip" style="--c:#1d1d1f">Linux</span>
-        <span class="chip" style="--c:#4d4d4d">WSL</span>
         <span class="chip" style="--c:#d97757">Claude Code</span>
         <span class="chip" style="--c:#1bb91f">tmux</span>
         <span class="chip" style="--c:#f05032">Git</span>
         <span class="chip" style="--c:#8f8cff">LLM integration</span>
+        <span class="chip" style="--c:#2f7bff">Setup</span>
+        <span class="chip" style="--c:#0f766e">Maintain</span>
+        <span class="chip" style="--c:#e0a100">Monitor</span>
+        <span class="chip" style="--c:#1d1d1f">Linux cloud servers</span>
+        <span class="chip" style="--c:#4d4d4d">WSL local dev</span>
+        <span class="chip" style="--c:#6e6e73">Lot of .md</span>
+        <span class="chip" style="--c:#9d5cff">Prompting</span>
+        <span class="chip" style="--c:#a0522d">Watching logs</span>
       </div>
-      <ul class="does">
-        <li>Setup/Maintain/Monitor Linux Cloud Servers and local-dev in WSL</li>
-        <li>Claude Code, tmux, Git, and a lot of .md files</li>
-        <li>LLM integration, prompting, and watching logs</li>
-      </ul>
     </section>
 
     <section class="t ach w1" id="ach" aria-label="Achievements">
