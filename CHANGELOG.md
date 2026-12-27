@@ -18,4 +18,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - `llms.txt` plain-text mirror and GitHub Pages deploy workflow.
 - Images served as files from `assets/`.
 - Toolkit shows everything as chips, with no text list under them.
-- The poster number shows the visitor's date as day and month (DDMM).
+- The poster number shows the visitor's date as day and month (DDMM). Shuffle changes it to a random 4-digit number.

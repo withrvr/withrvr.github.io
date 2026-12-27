@@ -330,7 +330,8 @@ ach.addEventListener('focusin',function(){hold=true});ach.addEventListener('focu
 show(0);auto();
 
 /* side quest: a generative poster, new every day, reshuffle any time.
-   The number under it is today's date as DDMM in the visitor's own time, e.g. 2512. */
+   The number under it starts as today's date as DDMM in the visitor's own time, e.g. 2512.
+   Shuffle swaps it for a random 4-digit number. */
 var tile=$('#flow'),cv=tile.querySelector('canvas'),g=cv.getContext('2d'),W=1,H=1,mx=-1,my=-1,seen=true,blobs,sprites,grain,
     num=Math.ceil((now-new Date(now.getFullYear(),0,1))/864e5)||1;
 var PAL=[['#c3f53c','#6d4dff','#ff6fb1','#2fd4ee','#33288f'],['#ffb13c','#ff5b8a','#4a6cff','#c3f53c','#1d2c6e'],
@@ -360,7 +361,9 @@ function draw(ms){
 }
 tile.addEventListener('pointermove',function(e){var r=tile.getBoundingClientRect();mx=(e.clientX-r.left)/r.width;my=(e.clientY-r.top)/r.height});
 tile.addEventListener('pointerleave',function(){mx=my=-1});
-$('#shuffle').onclick=function(){num++;seed();draw(performance.now())};
+$('#shuffle').onclick=function(){num++;seed();draw(performance.now());
+  var old=$('#no').textContent,next;do{next='No. '+('000'+Math.floor(Math.random()*1e4)).slice(-4)}while(next===old);
+  $('#no').textContent=next};
 if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting}).observe(tile);
 var two=function(n){return('0'+n).slice(-2)};
 $('#no').textContent='No. '+two(now.getDate())+two(now.getMonth()+1);
