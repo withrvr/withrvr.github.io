@@ -1,25 +1,25 @@
 # Raghav Rathi (RiVeR / @withrvr)
 
-> Software Engineer. When you focus on the good, the good gets better.
-
-- Site: https://withrvr.github.io
-- X: https://x.com/withrvr
-- LinkedIn: https://www.linkedin.com/in/withrvr/
-- GitHub: https://github.com/withrvr
-- Email: use the mail icon in the site header
-
-## About
+> Software Engineer at Homeville Group, working mainly in Python (FastAPI and
+> Django) on backend systems and LLM integration. When you focus on the good,
+> the good gets better.
 
 By title, a Backend Software Engineer who started doing LLM integration and AI
-workflows. Quietly, somewhere along the way, I turned into an end to end
-Software Engineer. Frontend, cloud, DevOps and deploys, QA and testing,
-planning, architecture, implementation, manage all of it.
+workflows, and turned into an end to end Software Engineer along the way:
+frontend, cloud, DevOps and deploys, QA and testing, planning, architecture and
+implementation.
 
-## Toolkit
+For the detailed version (work, every project, skills, writing, achievements and
+education), read [llms-full.txt](https://withrvr.github.io/llms-full.txt).
 
-Python, FastAPI, Redis, MySQL, MongoDB, AWS, Nginx, Claude Code, tmux, Git,
-LLM integration, Setup, Maintain, Monitor, Linux cloud servers, WSL local dev,
-Lot of .md, Prompting, Watching logs.
+## Links
+
+- [Portfolio](https://withrvr.github.io)
+- [GitHub](https://github.com/withrvr)
+- [LinkedIn](https://www.linkedin.com/in/withrvr/)
+- [X](https://x.com/withrvr)
+- [Medium](https://withrvr.medium.com)
+- Email: use the mail icon in the site header
 
 ## Experience
 
@@ -32,14 +32,21 @@ Lot of .md, Prompting, Watching logs.
 - [whatsapp-skills](https://github.com/withrvr/whatsapp-skills): 11 open-source Agent Skills that write WhatsApp messages from your context.
 - [typerush](https://github.com/withrvr/typerush): terminal typing trainer written in Rust.
 - [collections-workflow](https://github.com/withrvr/collections-workflow): ERP collections reporting with exception validation and local-LLM narratives.
+- [botpit](https://github.com/withrvr/botpit): card-game tables where humans and local LLM agents play together.
+- [remove-metadata](https://github.com/withrvr/remove-metadata): strips GPS, camera and date data from photos and videos inside the browser.
+- [orangereel](https://github.com/withrvr/orangereel): Hacker News as a swipeable Reels-style feed.
 
 ## Achievements
 
 - Global Fintech Festival 2025: recognized for the Direct Assignment and Securitization project.
 - Coding Ninjas Master Badge: top 4% on Code360.
-- LeetCode: rating 1,563 (top 30%), 400+ problems solved.
+- LeetCode: contest rating 1,563 (top 30%), 400+ problems solved.
 
 ## Education
 
 - B.E. Computer Engineering, Thadomal Shahani Engineering College, Mumbai, 2021 - 2025
-- Diploma, Computer Engineering, Government Polytechnic Amravati, 2018 - 2021
+- Diploma in Computer Engineering, Government Polytechnic Amravati, 2018 - 2021
+
+## Optional
+
+- [llms-full.txt](https://withrvr.github.io/llms-full.txt): the full profile in one file.
