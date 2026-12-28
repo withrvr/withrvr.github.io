@@ -1,0 +1,242 @@
+# Raghav Rathi (RiVeR / @withrvr): full profile
+
+> Software Engineer at Homeville Group, working mainly in Python (FastAPI and
+> Django) on backend systems and LLM integration. When you focus on the good,
+> the good gets better.
+
+This is the detailed version of https://withrvr.github.io/llms.txt.
+
+## Links
+
+- Portfolio: https://withrvr.github.io
+- GitHub: https://github.com/withrvr
+- LinkedIn: https://www.linkedin.com/in/withrvr/
+- X: https://x.com/withrvr
+- Medium: https://withrvr.medium.com
+- LeetCode: https://leetcode.com/u/withrvr/
+- Code360: https://www.naukri.com/code360/profile/withrvr
+- crates.io: https://crates.io/crates/typerush
+- Email: use the mail icon in the portfolio header
+
+## About
+
+By title, a Backend Software Engineer who started doing LLM integration and AI
+workflows. Quietly, somewhere along the way, I turned into an end to end
+Software Engineer. Frontend, cloud, DevOps and deploys, QA and testing,
+planning, architecture, implementation, manage all of it.
+
+### A normal day
+
+- Python, FastAPI, Redis, MySQL, MongoDB, AWS and Nginx.
+- Setting up, maintaining and monitoring Linux cloud servers, with local
+  development in WSL.
+- Claude Code, tmux, Git, and a lot of .md files.
+- LLM integration, prompting, and watching logs.
+- Checking news.ycombinator.com for what changed overnight.
+
+## Experience
+
+### Software Engineer, Homeville Group / Singularity
+
+Jun 2025 - Present, Mumbai (On-site). Fintech. AI microservices, LLM integration
+and Python ecosystem projects under the VP of Technology.
+
+Performance and scale:
+
+- Rebuilt a loan processing pipeline with AsyncIO. It used to crash past 300
+  concurrent loans and now stably handles 6,000+.
+- Cut a batch job's runtime by 95%, from over 30 minutes to under 2 minutes,
+  across around 800K rows per run.
+- Removed a MySQL query bottleneck, taking query latency from 80 seconds to 7
+  seconds at high concurrency.
+- Added async workers and queues to improve backend task throughput and latency.
+
+Product and platform:
+
+- Owned 3 projects, driving database schema decisions and feature work while
+  fixing production bugs independently.
+- Built and shipped 2 Tier-1 bank integrations end to end, with idempotent data
+  contracts for critical transactions.
+- Built a rule-based policy engine that lets investors define their own rules to
+  analyze and assess loan risk.
+- Developed cron-driven async workers for event-driven automation, anomaly
+  detection and reporting.
+- Migrated the multi-tenant reconciliation engine to Python, in line with the
+  core backend stack.
+
+AI and documents:
+
+- Led the end to end build of a FastAPI speech-to-text and translation service
+  with Gemini API summaries.
+- Benchmarked open-source and cloud transcription models and chose Fast Whisper
+  for production.
+- Modernized the OCR pipeline with better text extraction, image transformation
+  and PII masking for images and PDFs.
+
+### Software Engineer Intern, HN Web Marketing
+
+Aug 2021 - Oct 2021, Pune (On-site). Client projects on Linux production
+infrastructure.
+
+- Built and maintained deployment pipelines for 16+ production client
+  environments.
+- Delivered new client projects from scratch and updated existing ones as
+  requirements changed.
+- Handled production troubleshooting, server configuration, system updates and
+  security.
+
+### Python & Django Developer Intern, Bitlance Tech Hub Pvt Ltd
+
+May 2020 - Jul 2020, Amravati (Hybrid). Training internship, from basic Python to
+advanced Django.
+
+- Built REST APIs with Django REST Framework and token-based authentication.
+- Modeled data with the Django ORM and managed it through a customized Django
+  Admin.
+- Built NumPy and Pandas pipelines to clean raw datasets and render Chart.js
+  visualizations.
+
+## Skills
+
+- Backend: Python, FastAPI, Pydantic, Django, AsyncIO, Celery, REST APIs,
+  microservices, Frappe.
+- Databases: MySQL, PostgreSQL, MongoDB, Redis, query optimization, SQL and
+  NoSQL.
+- DevOps and cloud: AWS (S3, EC2), GCP (Cloud Storage, VMs), Docker, Nginx,
+  CI/CD, Linux, Git, cron, tmux.
+- AI: LLM integration, prompting, Gemini API, local models with Ollama, Claude
+  Code, Agent Skills.
+- Frontend: JavaScript, TypeScript, HTML, CSS, React, Next.js, Tailwind CSS,
+  Chart.js.
+- Also: Rust.
+
+## Projects
+
+### whatsapp-skills
+
+https://github.com/withrvr/whatsapp-skills
+
+11 open-source Agent Skills for Claude, ChatGPT and Codex. Describe a situation
+once and get a WhatsApp message that is ready to paste. They cover messages,
+replies, group announcements, invitations, promotions, status updates, channel
+posts, formatting fixes, redacting private details, business profile setup and
+catching up on a busy group. MIT licensed.
+
+### typerush
+
+https://github.com/withrvr/typerush and https://crates.io/crates/typerush
+
+A typing trainer for the terminal, written in Rust, for Windows, macOS and
+Linux. Shows speed and accuracy live, with timed, word, quote, code and zen
+modes, drills for missed words, a pace cursor to race your best run, a daily
+challenge, progress history and custom themes. Works offline and keeps data on
+your computer. Built with Claude Code, with binaries built in CI. MIT licensed.
+
+### collections-workflow
+
+https://github.com/withrvr/collections-workflow
+
+An ERP collections reporting service. Upload a workbook of customers, invoices,
+payments and region mapping to get the overdue position by invoice, region and
+customer, along with a data quality and exception report so nothing is silently
+dropped. Each exception comes with its cause, impact and suggested fix, and a
+local LLM (Ollama) writes the run analysis. FastAPI, SQLModel and Postgres, with
+a React and TanStack Router frontend, run with Docker Compose.
+
+### botpit
+
+https://github.com/withrvr/botpit
+
+A multiplayer card-game platform where human players and local LLM agents sit at
+the same table: Classic UNO, UNO Flip!, UNO Show 'em No Mercy and Hearts. One
+deterministic referee runs every game, and agents see only what their own seat
+could know. Each seat can use a different model through Ollama, and each AI
+player has its own persona. Spectators can watch hands, reasoning and table chat
+live. Runs locally. MIT licensed.
+
+### remove-metadata
+
+https://github.com/withrvr/remove-metadata
+Live: https://withrvr.github.io/remove-metadata/
+
+Strips GPS, camera and date data from photos and videos entirely in the browser.
+Nothing is uploaded, it works offline as an installable app, and it removes only
+metadata bytes, so there is no quality loss. Shows a full metadata report before
+and after. Plain JavaScript with no dependencies.
+
+### orangereel
+
+https://github.com/withrvr/orangereel
+
+Hacker News as a Reels or Shorts style feed, one story per screen. Mobile first,
+with tablet and laptop layouts, prefetching, comment previews, saved stories and
+offline support as a PWA. Plain HTML, CSS and JavaScript.
+
+### prompt-navigator
+
+https://github.com/withrvr/prompt-navigator
+
+A browser extension that lists the prompts you sent in ChatGPT, Claude or Gemini,
+so you can jump to one, search, favorite, copy and export them. In development.
+
+### 1Link
+
+https://github.com/withrvr/1Link
+
+A modular Django link aggregator: one link that holds all the links you want to
+share. 7 decoupled apps, a REST API with DRF serializers, user registration,
+dynamic profile URLs, PostgreSQL, a Redis leaderboard and Celery background jobs.
+
+### Earlier and learning projects
+
+- [ChatGPT-Gmail-Bot](https://github.com/withrvr/ChatGPT-Gmail-Bot): Chrome extension that drafts Gmail replies with ChatGPT.
+- [Github-API](https://github.com/withrvr/Github-API): dashboard of a developer's most active day, built to learn GraphQL and Apollo.
+- [Hulu-Clone](https://github.com/withrvr/Hulu-Clone): streaming UI built to learn Next.js and Tailwind CSS.
+- [Chess-Training-Games](https://github.com/withrvr/Chess-Training-Games): games to build chess pattern memory and reaction time.
+- [4-equals-10-app-bot](https://github.com/withrvr/4-equals-10-app-bot): solver for puzzles from the "4 = 10" app.
+- [Twitter-Tweepy-API](https://github.com/withrvr/Twitter-Tweepy-API): fetches, filters and exports Twitter data, built at a college faculty request.
+
+### This portfolio
+
+https://github.com/withrvr/withrvr.github.io
+
+Four versions so far: React and Vite (v1), Next.js (v2), a CRT terminal (v3) and
+the current bento grid in one HTML page (v4).
+
+## Writing
+
+Posts on LinkedIn and X, and writes on Medium (https://withrvr.medium.com) about
+both technical and non-technical topics.
+
+Technical, published in Tech at Homeville (2026):
+
+- [One Claude Code Account, Five Tools, and a Team That Stopped Running Out of Tokens](https://withrvr.medium.com/one-claude-code-account-five-tools-and-a-team-that-stopped-running-out-of-tokens-777438da5fc9)
+- [One command, four panes, and a project that boots itself](https://withrvr.medium.com/one-command-four-panes-and-a-project-that-boots-itself-fcfed31233c2)
+- [Why Your Frappe Queue Might Be Silently Dropping Jobs](https://withrvr.medium.com/why-your-frappe-queue-might-be-silently-dropping-jobs-43ed28df8be8)
+
+Other:
+
+- [My Mom Gave Me the Answer. She Just Could Not Give Me the Start.](https://withrvr.medium.com/my-mom-gave-me-the-answer-she-just-could-not-give-me-the-start-869bd26d70f7) (2026): why starting a task is the hard part.
+- [The Lesson of the Torn Pillow](https://withrvr.medium.com/%EF%B8%8F-the-lesson-of-the-torn-pillow-addressing-problems-before-they-tear-you-apart-a90eac229075) (2024)
+- [Bad Apple](https://withrvr.medium.com/bad-apple-89981de7fe23) (2023)
+- [Python Easter eggs: Hello World](https://withrvr.medium.com/python-easter-eggs-hello-world-385612676052) (2021)
+
+## Achievements
+
+- [Global Fintech Festival 2025](https://www.linkedin.com/posts/withrvr_finternet-tokenisation-financialinnovation-activity-7382068576091873280-1n9Y/): work recognized for the Direct Assignment and Securitization project.
+- Coding Ninjas Master Badge: top 4% on Code360.
+- LeetCode: contest rating 1,563 (top 30%), 400+ problems solved, 11 badges.
+
+## Education
+
+### B.E. Computer Engineering, Thadomal Shahani Engineering College, Mumbai
+
+2021 - 2025. Coursework included data structures and algorithms, analysis of
+algorithms, database management, data warehousing, operating systems, computer
+networks, web technologies, software engineering and machine learning.
+
+### Diploma in Computer Engineering, Government Polytechnic Amravati
+
+2018 - 2021. Coursework included C and C++, object oriented programming, advanced
+Java, data structures, databases, web programming, operating systems and
+computer networks.

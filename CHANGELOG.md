@@ -19,3 +19,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Images served as files from `assets/`.
 - Toolkit shows everything as chips, with no text list under them.
 - The poster number shows the visitor's date as day and month (DDMM). Shuffle changes it to a random 4-digit number.
+- `llms-full.txt` with the detailed profile, linked from a fuller `llms.txt`.

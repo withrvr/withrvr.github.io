@@ -13,13 +13,14 @@ One small bento-grid page: no framework, no build step.
 | --- | --- |
 | `index.html` | The whole page: HTML, CSS and JS |
 | `llms.txt` | Plain-text mirror for AI agents, per [llmstxt.org](https://llmstxt.org) |
+| `llms-full.txt` | The detailed version: work, projects, skills, writing and education |
 | `favicon.ico` | Fallback tab icon |
 | `assets/` | Banner, profile photo, tab icons and the link preview image |
 
 ## Editing
 
 Edit `index.html` directly and open it in a browser to preview. Keep `llms.txt`
-in step when the content changes.
+and `llms-full.txt` in step when the content changes.
 
 - The current job's duration is calculated on every visit, so it never needs updating.
 - The "Side quest" poster is generated in the browser and changes daily.
