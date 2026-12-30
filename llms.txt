@@ -4,10 +4,15 @@
 > Django) on backend systems and LLM integration. When you focus on the good,
 > the good gets better.
 
-By title, a Backend Software Engineer who started doing LLM integration and AI
-workflows, and turned into an end to end Software Engineer along the way:
-frontend, cloud, DevOps and deploys, QA and testing, planning, architecture and
-implementation.
+Started with Python backends and LLM workflows, and quietly became an end-to-end
+Software Engineer along the way: frontend, cloud, DevOps and deploys, QA and
+testing, planning, architecture and implementation.
+
+At work: a loan pipeline that crashed past 300 concurrent loans now handles
+6,000+, a batch job runs in 95% less time, and a slow query went from 80 seconds
+to 7 seconds. Also 3 bank and 2 merchant integrations for escrow accounts, a
+self-hosted speech-to-text and translation service, a rule-based policy engine,
+and looking after Linux servers.
 
 For the detailed version (work, every project, skills, writing, achievements and
 education), read [llms-full.txt](https://withrvr.github.io/llms-full.txt).
@@ -19,7 +24,8 @@ education), read [llms-full.txt](https://withrvr.github.io/llms-full.txt).
 - [LinkedIn](https://www.linkedin.com/in/withrvr/)
 - [X](https://x.com/withrvr)
 - [Medium](https://withrvr.medium.com)
-- Email: use the mail icon in the site header
+- Resume: https://withrvr.github.io/resume/
+- Email: use the Email me button on the site
 
 ## Experience
 
@@ -31,7 +37,7 @@ education), read [llms-full.txt](https://withrvr.github.io/llms-full.txt).
 
 - [whatsapp-skills](https://github.com/withrvr/whatsapp-skills): 11 open-source Agent Skills that write WhatsApp messages from your context.
 - [typerush](https://github.com/withrvr/typerush): terminal typing trainer written in Rust.
-- [collections-workflow](https://github.com/withrvr/collections-workflow): ERP collections reporting with exception validation and local-LLM narratives.
+- [collections-workflow](https://github.com/withrvr/collections-workflow): learning project. ERP collections reporting with exception validation and local-LLM narratives.
 - [botpit](https://github.com/withrvr/botpit): card-game tables where humans and local LLM agents play together.
 - [remove-metadata](https://github.com/withrvr/remove-metadata): strips GPS, camera and date data from photos and videos inside the browser.
 - [orangereel](https://github.com/withrvr/orangereel): Hacker News as a swipeable Reels-style feed.

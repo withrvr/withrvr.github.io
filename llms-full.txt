@@ -16,14 +16,14 @@ This is the detailed version of https://withrvr.github.io/llms.txt.
 - LeetCode: https://leetcode.com/u/withrvr/
 - Code360: https://www.naukri.com/code360/profile/withrvr
 - crates.io: https://crates.io/crates/typerush
-- Email: use the mail icon in the portfolio header
+- Resume: https://withrvr.github.io/resume/
+- Email: use the Email me button on the portfolio
 
 ## About
 
-By title, a Backend Software Engineer who started doing LLM integration and AI
-workflows. Quietly, somewhere along the way, I turned into an end to end
-Software Engineer. Frontend, cloud, DevOps and deploys, QA and testing,
-planning, architecture, implementation, manage all of it.
+I started with Python backends and LLM workflows. Quietly, somewhere along the
+way, I became an end-to-end Software Engineer: frontend, cloud, DevOps and
+deploys, QA and testing, planning, architecture and implementation.
 
 ### A normal day
 
@@ -55,8 +55,8 @@ Product and platform:
 
 - Owned 3 projects, driving database schema decisions and feature work while
   fixing production bugs independently.
-- Built and shipped 2 Tier-1 bank integrations end to end, with idempotent data
-  contracts for critical transactions.
+- Built and shipped 3 bank and 2 merchant integrations for escrow accounts, end to
+  end, with idempotent data contracts for critical transactions.
 - Built a rule-based policy engine that lets investors define their own rules to
   analyze and assess loan risk.
 - Developed cron-driven async workers for event-driven automation, anomaly
@@ -66,12 +66,19 @@ Product and platform:
 
 AI and documents:
 
-- Led the end to end build of a FastAPI speech-to-text and translation service
-  with Gemini API summaries.
+- Built AI microservices and LLM integrations that help other teams add AI and
+  work faster.
+- Led the end to end build of a self-hosted LLM speech-to-text and translation
+  service in FastAPI, with Gemini API summaries.
 - Benchmarked open-source and cloud transcription models and chose Fast Whisper
   for production.
 - Modernized the OCR pipeline with better text extraction, image transformation
   and PII masking for images and PDFs.
+
+Servers and security:
+
+- Cleared vulnerabilities from servers, packages and projects.
+- Maintains and monitors the Linux servers: Supervisor, configs and logs.
 
 ### Software Engineer Intern, HN Web Marketing
 
@@ -102,8 +109,9 @@ advanced Django.
   microservices, Frappe.
 - Databases: MySQL, PostgreSQL, MongoDB, Redis, query optimization, SQL and
   NoSQL.
-- DevOps and cloud: AWS (S3, EC2), GCP (Cloud Storage, VMs), Docker, Nginx,
-  CI/CD, Linux, Git, cron, tmux.
+- DevOps and cloud: setting up, maintaining and monitoring Linux cloud servers,
+  watching logs, AWS (S3, EC2), GCP (Cloud Storage, VMs), Docker, Nginx, Supervisor,
+  CI/CD, Git, cron, tmux, WSL for local dev.
 - AI: LLM integration, prompting, Gemini API, local models with Ollama, Claude
   Code, Agent Skills.
 - Frontend: JavaScript, TypeScript, HTML, CSS, React, Next.js, Tailwind CSS,
@@ -136,7 +144,8 @@ your computer. Built with Claude Code, with binaries built in CI. MIT licensed.
 
 https://github.com/withrvr/collections-workflow
 
-An ERP collections reporting service. Upload a workbook of customers, invoices,
+A learning project: running a local Ollama model inside a real FastAPI service.
+It is an ERP collections reporting service. Upload a workbook of customers, invoices,
 payments and region mapping to get the overdue position by invoice, region and
 customer, along with a data quality and exception report so nothing is silently
 dropped. Each exception comes with its cause, impact and suggested fix, and a
@@ -201,7 +210,9 @@ dynamic profile URLs, PostgreSQL, a Redis leaderboard and Celery background jobs
 https://github.com/withrvr/withrvr.github.io
 
 Four versions so far: React and Vite (v1), Next.js (v2), a CRT terminal (v3) and
-the current bento grid in one HTML page (v4).
+the current bento grid in one HTML page (v4), with a playable typing test, a
+night mode switched on at the house in the banner, and a poster that draws a new
+river every day.
 
 ## Writing
 

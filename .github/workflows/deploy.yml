@@ -1,7 +1,7 @@
 name: Deploy to GitHub Pages
 
-# Static site: index.html, llms.txt, llms-full.txt, favicon.ico and assets/ are committed
-# as-is. No build step - this just stages them and hands them to GitHub Pages.
+# Static site: the files below are committed as-is and there is no build step.
+# This runs the checks, stages the files, adds the resume link, and hands them to GitHub Pages.
 
 on:
   push:
@@ -10,27 +10,59 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
+# Let a running deploy finish instead of stopping it halfway.
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
+
   deploy:
+    needs: checks
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Stage site files
         run: |
           mkdir -p _site
-          cp -r index.html llms.txt llms-full.txt favicon.ico assets _site/
-      - uses: actions/upload-pages-artifact@v3
+          cp -r index.html 404.html robots.txt sitemap.xml llms.txt llms-full.txt favicon.ico assets resume _site/
+      # The link is never committed. Set it under Settings > Secrets and variables > Actions > Variables.
+      # Without it the deploy stops here and the site that is already live stays up.
+      - name: Add the resume link
+        env:
+          NEXT_PUBLIC_RESUME_URL: ${{ vars.NEXT_PUBLIC_RESUME_URL }}
+        run: node scripts/resume.js _site
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
+
+  # Tags the released version (v4.1.0, ...) the first time it is deployed.
+  tag:
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Tag the version in package.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$(jq -r .version package.json)"
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" >/dev/null 2>&1; then
+            echo "$tag already exists"
+          else
+            gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$tag" -f sha="$GITHUB_SHA"
+          fi

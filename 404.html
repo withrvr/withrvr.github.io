@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lost at sea ~ Raghav Rathi</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/assets/icon.png">
+<style>
+@font-face{font-family:Inter;src:url(/assets/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;display:grid;place-items:center;padding:16px;background:#f5f5f7;color:#1d1d1f;font:16px/1.5 Inter,system-ui,sans-serif;letter-spacing:-.011em}
+main{width:min(560px,100%);padding:34px;border-radius:24px;background:#0f1640;color:#fff;overflow:hidden}
+svg{display:block;width:calc(100% + 68px);margin:26px -34px -34px}
+.boat{transform-origin:200px 60px;animation:rock 3s ease-in-out 1 both}
+@keyframes rock{0%,40%,80%,100%{transform:rotate(-4deg)}20%,60%{transform:rotate(5deg)}}
+h1{font-size:clamp(34px,8vw,52px);line-height:1;letter-spacing:-.055em}
+p{margin:12px 0 20px;color:#c9cdf0}
+a{display:inline-block;padding:10px 18px;border-radius:999px;background:#c3f53c;color:#1d1d1f;font-weight:600;text-decoration:none}
+a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.boat{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>This boat took a wrong turn</h1>
+  <p>There is no page here (404), only water.</p>
+  <a href="/">Sail back home</a>
+  <svg viewBox="0 0 400 120" aria-hidden="true">
+    <g class="boat"><path fill="#fff" d="M160 58h80l-15 20h-50zM200 18l-18 38h18z"/><path fill="#d9dcf3" d="M200 18l18 38h-18z"/></g>
+    <path fill="#4a6cff" d="M0 76q50-14 100 0t100 0 100 0 100 0v44H0z"/><path fill="#c3f53c" d="M0 92q50-12 100 0t100 0 100 0 100 0v28H0z"/><path fill="#8f8cff" d="M0 106q50-10 100 0t100 0 100 0 100 0v14H0z"/>
+  </svg>
+</main>
+</body>
+</html>
