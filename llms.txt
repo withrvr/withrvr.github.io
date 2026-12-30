@@ -4,9 +4,9 @@
 > Django) on backend systems and LLM integration. When you focus on the good,
 > the good gets better.
 
-Started with Python backends and LLM workflows, and quietly became an end-to-end
-Software Engineer along the way: frontend, cloud, DevOps and deploys, QA and
-testing, planning, architecture and implementation.
+Started with Python backends, LLM integration and AI workflows, and quietly became
+an end-to-end Software Engineer along the way: frontend, cloud, DevOps and
+deploys, QA and testing, planning, architecture and implementation.
 
 At work: a loan pipeline that crashed past 300 concurrent loans now handles
 6,000+, a batch job runs in 95% less time, and a slow query went from 80 seconds
@@ -44,7 +44,7 @@ education), read [llms-full.txt](https://withrvr.github.io/llms-full.txt).
 
 ## Achievements
 
-- Global Fintech Festival 2025: recognized for the Direct Assignment and Securitization project.
+- Global Fintech Festival 2025: Direct Assignment / Securitization project presented.
 - Coding Ninjas Master Badge: top 4% on Code360.
 - LeetCode: contest rating 1,563 (top 30%), 400+ problems solved.
 

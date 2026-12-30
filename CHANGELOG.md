@@ -5,6 +5,23 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [4.1.1] - 2026-12-30
+
+### Changed
+
+- Achievements and At work slide on in the same direction at the end of the row, instead of rewinding.
+- The quote has the same highlighter at night as in the day.
+- "Software Engineer" under the name is smaller.
+- Wording: bio, Global Fintech Festival and "AI as services".
+
+### Removed
+
+- Mumbai time on the banner and the number on Side quest, with their code. Shuffle stays.
+
+### Fixed
+
+- Firefox: the banner photo disappeared at night and only the lights were left.
+
 ## [4.1.0] - 2026-12-30
 
 Everything from the full design review

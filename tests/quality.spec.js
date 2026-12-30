@@ -65,6 +65,23 @@ test('Side quest title stays readable on any river', async ({ page }) => {
   expect(worst).toBeGreaterThan(3); // large text
 });
 
+test('the quote highlighter is there day and night, and the words stay readable on it', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  for (const theme of ['day', 'night']) {
+    if (theme === 'night') await page.click('#lamp-switch');
+    const [ratio, image] = await page.evaluate(() => {
+      const el = document.querySelector('.tag span'), css = getComputedStyle(el), probe = document.createElement('i');
+      probe.style.color = 'var(--mark)'; el.append(probe);
+      const lum = (c) => c.match(/[\d.]+/g).slice(0, 3).map((v) => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((s, v, i) => s + v * [.2126, .7152, .0722][i], 0);
+      const a = lum(css.color), b = lum(getComputedStyle(probe).color); probe.remove();
+      return [(Math.max(a, b) + .05) / (Math.min(a, b) + .05), css.backgroundImage];
+    });
+    expect(ratio, theme).toBeGreaterThan(4);
+    expect(image).toContain('62%');
+  }
+});
+
 test('headings make a real outline and touch targets are big enough', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');

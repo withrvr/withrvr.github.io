@@ -57,26 +57,48 @@ test('a chip can be pulled away and always springs home', async ({ page }) => {
   await expect.poll(async () => { const b = await chip.boundingBox(); return Math.hypot(b.x - home.x, b.y - home.y); }).toBeLessThan(1);
 });
 
-for (const [id, what, count] of [['wins', 'achievement', 3], ['work-list', 'work highlight', 8]]) test(`${what} arrows move one at a time and wrap around, and nothing moves alone`, async ({ page }) => {
-  await page.goto('/');
-  const at = () => page.locator(`#${id}`).evaluate((el) => Math.round(el.scrollLeft / (el.children[1].offsetLeft - el.children[0].offsetLeft)));
-  const next = page.getByRole('button', { name: `Next ${what}` }), prev = page.getByRole('button', { name: `Previous ${what}` });
-  for (const want of [...Array(count).keys()].slice(1).concat(0)) { await next.click(); await expect.poll(at).toBe(want); await page.waitForTimeout(500); }
-  await prev.click(); await expect.poll(at).toBe(count - 1);
-  await page.waitForTimeout(5500);
-  expect(await at()).toBe(count - 1);
-});
+for (const [id, what, count, width] of [['wins', 'achievement', 3, 1440], ['work-list', 'work highlight', 8, 1440], ['work-list', 'work highlight', 8, 820], ['wins', 'achievement', 3, 390]]) {
+  test(`${width}px: ${what} arrows go round forever in one direction @firefox`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    const list = page.locator(`#${id}`);
+    await list.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(900);
+    const first = () => list.evaluate((el) => { const x = el.getBoundingClientRect().left; return [...el.children].find((li) => li.getBoundingClientRect().right > x + 20).querySelector('p').textContent; });
+    const order = await list.locator(':scope > li').evaluateAll((all) => all.map((li) => li.querySelector('p').textContent));
+    for (const [name, step] of [['Next', 1], ['Previous', -1]]) {
+      let here = order.indexOf(await first());
+      for (let i = 0; i <= count; i++) {
+        // follow every card on screen, frame by frame: none may ever move the wrong way
+        const wrong = await list.evaluate((el, { label, step }) => new Promise((done) => {
+          const last = new Map(), bad = [], view = el.getBoundingClientRect(), t0 = performance.now();
+          const look = () => {
+            for (const li of el.children) {
+              const r = li.getBoundingClientRect(), seen = r.right > view.left + 10 && r.left < view.right - 10;
+              if (seen && last.has(li) && (r.left - last.get(li)) * step > 1) bad.push(`${li.textContent.slice(0, 12)} ${Math.round(r.left - last.get(li))}px`);
+              if (seen) last.set(li, r.left); else last.delete(li);
+            }
+            if (performance.now() - t0 < 950) requestAnimationFrame(look); else done(bad);
+          };
+          look();
+          document.querySelector(`[aria-label="${label}"]`).click();
+        }), { label: `${name} ${what}`, step });
+        expect(wrong).toEqual([]);
+        here = (here + step + count) % count;
+        expect(await first()).toBe(order[here]);
+      }
+    }
+  });
+}
 
-test('tablet: work arrows reach every highlight and wrap around', async ({ page }) => {
-  await page.setViewportSize({ width: 820, height: 1000 });
+test('arrows keep up with very quick clicks, and nothing moves alone', async ({ page }) => {
   await page.goto('/');
-  const list = page.locator('#work-list'), next = page.getByRole('button', { name: 'Next work highlight' }), seen = new Set();
-  for (let i = 0; i < 6; i++) {
-    for (const t of await list.evaluate((el) => { const a = el.getBoundingClientRect(); return [...el.children].filter((li) => { const r = li.getBoundingClientRect(); return r.left >= a.left - 1 && r.right <= a.right + 1; }).map((li) => li.querySelector('p').textContent); })) seen.add(t);
-    await next.click(); await page.waitForTimeout(900);
-  }
-  expect(seen.size).toBe(8);
-  expect(await list.evaluate((el) => el.scrollLeft)).toBe(0);
+  const list = page.locator('#wins'), next = page.getByRole('button', { name: 'Next achievement' });
+  const shown = () => list.evaluate((el) => { const x = el.getBoundingClientRect().left; return [...el.children].filter((li) => Math.abs(li.getBoundingClientRect().left - x - 8) < 2).map((li) => li.querySelector('b').textContent); });
+  for (let i = 0; i < 7; i++) await next.click({ delay: 5 });
+  await expect.poll(shown).toEqual(['400+']); // 7 steps on from the first of 3
+  await page.waitForTimeout(5500);
+  expect(await shown()).toEqual(['400+']);
 });
 
 for (const width of [320, 390, 820, 1080, 1440]) test(`${width}px: tapping the WhatsApp phone shows every example without moving the page`, async ({ page }) => {
@@ -133,33 +155,52 @@ test('the light switch turns the page to night and remembers it', async ({ page 
   await expect(page.locator('html')).not.toHaveAttribute('data-theme', 'night');
 });
 
-test('dates: tenure, Mumbai time and the poster number', async ({ browser }) => {
+test('night: the house is still there, only darker @firefox', async ({ page }) => {
+  await page.goto('/');
+  const house = page.locator('#house');
+  // brightness of the sky, and how much it changes along one row (clouds, not a flat colour)
+  const sky = async () => page.evaluate(async (src) => {
+    const img = new Image(); img.src = src; await img.decode();
+    const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+    const g = c.getContext('2d'); g.drawImage(img, 0, 0);
+    const d = g.getImageData(0, img.height * .4, img.width, 1).data, v = [];
+    for (let i = 0; i < d.length; i += 4) v.push((d[i] + d[i + 1] + d[i + 2]) / 3);
+    const mean = v.reduce((a, b) => a + b) / v.length;
+    return { mean, spread: Math.sqrt(v.reduce((a, b) => a + (b - mean) ** 2, 0) / v.length) };
+  }, `data:image/png;base64,${(await house.screenshot()).toString('base64')}`);
+  const day = await sky();
+  await page.getByRole('button', { name: 'Night mode' }).click();
+  await page.mouse.move(5, 5);
+  await page.waitForTimeout(1800);
+  const night = await sky();
+  expect(day.spread).toBeGreaterThan(20);
+  expect(night.spread).toBeGreaterThan(8);
+  expect(night.mean).toBeLessThan(day.mean * .55);
+});
+
+test('dates: tenure and year', async ({ browser }) => {
   const page = await (await browser.newContext({ timezoneId: 'America/New_York' })).newPage();
   await page.clock.install({ time: new Date('2027-07-15T04:30:00Z') });
   await page.goto('/');
-  await expect(page.locator('#clock')).toHaveText('10:00');
-  await expect(page.locator('#no')).toHaveText('No. 1507');
   await expect(page.locator('[data-since]')).toHaveText(' · 2 yrs 2 mos');
   await expect(page.locator('#year')).toHaveText('2027');
 });
 
-test('the same poster number always draws the same river', async ({ browser }) => {
-  const draw = async (iso, shuffleTo) => {
+test('Side quest: one river a day, and Shuffle draws another', async ({ browser }) => {
+  const draw = async (iso, shuffle) => {
     const context = await browser.newContext({ reducedMotion: 'reduce', timezoneId: 'Asia/Kolkata' });
     const page = await context.newPage();
     await page.clock.setFixedTime(new Date(iso));
     await page.goto('/');
-    if (shuffleTo) { await page.evaluate((n) => { Math.random = () => n / 1e4; }, shuffleTo + .5); await page.click('#shuffle'); }
-    const out = [await page.locator('#no').textContent(), await page.locator('#side canvas').evaluate((c) => c.toDataURL())];
+    if (shuffle) await page.click('#shuffle');
+    const out = await page.locator('#side canvas').evaluate((c) => c.toDataURL());
     await context.close();
     return out;
   };
   const today = await draw('2026-12-30T08:00:00Z');
-  const again = await draw('2026-05-01T08:00:00Z', 3012);
-  const other = await draw('2026-05-01T08:00:00Z');
-  expect(today[0]).toBe('No. 3012');
-  expect(again).toEqual(today);
-  expect(other[1]).not.toBe(today[1]);
+  expect(await draw('2026-12-30T15:00:00Z')).toBe(today);
+  expect(await draw('2026-12-31T08:00:00Z')).not.toBe(today);
+  expect(await draw('2026-12-30T08:00:00Z', true)).not.toBe(today);
 });
 
 test('everything comes to rest by itself', async ({ page }) => {
