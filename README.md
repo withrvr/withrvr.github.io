@@ -1,4 +1,4 @@
-# Raghav Rathi ~ Software Engineer (v4.1.0)
+# Raghav Rathi ~ Software Engineer (v4.1.1)
 
 Personal portfolio of **Raghav Rathi**, RiVeR / [@withrvr](https://github.com/withrvr).
 One small bento-grid page: no framework, no build step, nothing loaded from other sites.
@@ -14,7 +14,7 @@ One small bento-grid page: no framework, no build step, nothing loaded from othe
 - **typerush:** click the terminal and type. It is a real test, with speed and accuracy.
 - **At work** and **Achievements:** swipe, or use the small arrows.
 - **Toolkit:** pull a chip anywhere with the mouse. It springs back.
-- **Side quest:** the number is the river. It starts as today's date (DDMM), and the same number always draws the same picture.
+- **Side quest:** a new river every day. Shuffle draws another.
 
 ## Files
 
@@ -48,7 +48,7 @@ Edit `index.html` and open it in a browser, or run `npm start` for http://localh
   `NEXT_PUBLIC_RESUME_URL`. Then run "Deploy to GitHub Pages" from the Actions tab. If it is missing,
   the deploy stops and the live site stays as it was. For local use, copy `.env.example` to `.env.local`.
 - Keep `llms.txt` and `llms-full.txt` in step. The tests compare the main facts.
-- The current job's length, the Mumbai time and the year update themselves.
+- The current job's length and the year update themselves.
 - After a visible change, run `npm run images` to redraw the README screenshot and link preview.
 - To add a work highlight, copy one `<li>` in `#work-list`. For a WhatsApp example, add a line to `chats`.
 - For a release, change the version in `package.json`, `index.html` (footer), this file and `CHANGELOG.md`.
@@ -57,11 +57,11 @@ Edit `index.html` and open it in a browser, or run `npm start` for http://localh
 
 ```sh
 npm ci
-npx playwright install chromium
+npx playwright install chromium firefox
 npm test
 ```
 
-This validates the HTML and drives the page in Chromium: layout at 11 widths, accessibility and
+This validates the HTML and drives the page in Chromium, with the sliders and night mode in Firefox too: layout at 11 widths, accessibility and
 contrast in day and night, print, touch, keyboard, reduced motion, no JavaScript, and every
 interactive tile.
 

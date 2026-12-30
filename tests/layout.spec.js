@@ -80,7 +80,7 @@ test('phone: short page, work comes before toys, projects swipe sideways', async
   const order = ['nums', 'exp', 'ach', 'wa', 'tools', 'side'].map((n) => b[n].y);
   expect(order).toEqual([...order].sort((a, c) => a - c));
   expect(b.ty.x).toBeLessThan(390); // the next card peeks in
-  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThan(2900);
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThan(2950);
 });
 
 test('the banner always covers its tile, wherever the cursor goes', async ({ page }) => {

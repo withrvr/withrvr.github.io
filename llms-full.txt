@@ -21,9 +21,10 @@ This is the detailed version of https://withrvr.github.io/llms.txt.
 
 ## About
 
-I started with Python backends and LLM workflows. Quietly, somewhere along the
-way, I became an end-to-end Software Engineer: frontend, cloud, DevOps and
-deploys, QA and testing, planning, architecture and implementation.
+I started with Python backends, LLM integration and AI workflows. Quietly,
+somewhere along the way, I became an end-to-end Software Engineer: frontend,
+cloud, DevOps and deploys, QA and testing, planning, architecture and
+implementation.
 
 ### A normal day
 
@@ -234,7 +235,7 @@ Other:
 
 ## Achievements
 
-- [Global Fintech Festival 2025](https://www.linkedin.com/posts/withrvr_finternet-tokenisation-financialinnovation-activity-7382068576091873280-1n9Y/): work recognized for the Direct Assignment and Securitization project.
+- [Global Fintech Festival 2025](https://www.linkedin.com/posts/withrvr_finternet-tokenisation-financialinnovation-activity-7382068576091873280-1n9Y/): Direct Assignment / Securitization project presented.
 - Coding Ninjas Master Badge: top 4% on Code360.
 - LeetCode: contest rating 1,563 (top 30%), 400+ problems solved, 11 badges.
 

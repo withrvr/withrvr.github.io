@@ -36,7 +36,7 @@ try{if(localStorage.getItem('theme')==='night')document.documentElement.dataset.
 :root{
   --page:#f5f5f7;--tile:#fff;--ink:#1d1d1f;--dim:#636368;--line:#0000001a;--soft:#f0f0f2;
   --lime:#c3f53c;--leaf:#8fbf12;--violet:#8f8cff;--navy:#1b1f3b;--deep:#0b0d1c;
-  --mint:#eafbd3;--lilac:#e7e8ff;--glow:#c3f53c40;--rim:#8fbf12b0;
+  --mint:#eafbd3;--lilac:#e7e8ff;--glow:#c3f53c40;--rim:#8fbf12b0;--mark:#c3f53c;
   --s:13px;--m:16px;--l:21px;--xl:32px;
   --r:24px;--gap:16px;--ease:cubic-bezier(.2,.8,.2,1);
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -44,7 +44,7 @@ try{if(localStorage.getItem('theme')==='night')document.documentElement.dataset.
 }
 [data-theme=night]{
   --page:#0d0f1d;--tile:#181b2f;--ink:#f4f4f8;--dim:#a9acc6;--line:#ffffff24;--soft:#282c48;
-  --navy:#232850;--mint:#1d3022;--lilac:#2a2a55;--glow:#c3f53c1f;--rim:#c3f53c99;
+  --navy:#232850;--mint:#1d3022;--lilac:#2a2a55;--glow:#c3f53c1f;--rim:#c3f53c99;--mark:#5f7d14;
   color-scheme:dark
 }
 
@@ -95,10 +95,9 @@ small{font-size:var(--s);color:var(--dim)}
 /* ---- intro ---- */
 .intro{grid-area:in;display:flex;flex-direction:column;justify-content:center;padding:30px 34px}
 h1{font-size:clamp(44px,5.4vw,76px);line-height:.95;letter-spacing:-.06em}
-.role{font-size:clamp(26px,3.1vw,44px);font-weight:700;line-height:1.1;letter-spacing:-.05em;color:var(--dim)}
+.role{margin-top:10px;font-size:clamp(20px,1.8vw,24px);font-weight:600;line-height:1.2;letter-spacing:-.03em;color:var(--dim)}
 .tag{margin:18px 0 6px;font-size:clamp(17px,1.5vw,20px);font-weight:600;letter-spacing:-.025em;line-height:1.45}
-.tag span{background:linear-gradient(transparent 62%,var(--lime) 62% 94%,transparent 0);-webkit-box-decoration-break:clone;box-decoration-break:clone}
-[data-theme=night] .tag span{background:linear-gradient(transparent 88%,var(--lime) 88%)}
+.tag span{background:linear-gradient(transparent 62%,var(--mark) 62% 94%,transparent 0);-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .bio{color:var(--dim);max-width:56ch}
 .cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;background:var(--soft);font-weight:600;text-decoration:none;transition:background .2s,color .2s}
@@ -109,14 +108,16 @@ h1{font-size:clamp(44px,5.4vw,76px);line-height:.95;letter-spacing:-.06em}
 .house{grid-area:ho;padding:0;overflow:hidden;container-type:size;background:#3a4fa8;--glow:transparent}
 .scene{--w:max(106cqw,188.6cqh);position:absolute;width:var(--w);aspect-ratio:1423/800;left:calc((100cqw - var(--w))*var(--fx,.36));top:calc((100cqh - var(--w)*.5622)*.62);translate:var(--px,0) var(--py,0);transition:translate .3s ease-out}
 .scene>*{position:absolute;inset:0;width:100%;height:100%}
-.night{opacity:0;transition:opacity .8s}
+/* night: a filter dims the photo, then the lights go on top. No blend modes: Firefox loses the photo with them.
+   No fade of its own either: the house changes in the same frame as the page, inside the growing circle */
+[data-theme=night] .scene img{filter:brightness(.46) saturate(1.15)}
+.night{opacity:0}
+.flip *{transition:none!important}
 [data-theme=night] .night{opacity:1}
-.night .dark{mix-blend-mode:multiply}
-.bar{position:absolute;z-index:4;inset:auto 12px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.pill{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;background:#fffffff0;color:#1d1d1f;font-size:var(--s);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-button.pill{width:40px;height:40px;padding:0;justify-content:center;transition:rotate .5s var(--ease),background .2s}
-button.pill .b{display:none}
-[data-theme=night] button.pill .a{display:none}[data-theme=night] button.pill .b{display:block}
+.lamp{position:absolute;z-index:4;right:12px;bottom:12px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fffffff0;color:#1d1d1f;transition:rotate .5s var(--ease),background .2s}
+.lamp .b{display:none}
+[data-theme=night] .lamp .a{display:none}
+[data-theme=night] .lamp .b{display:block}
 
 /* ---- at work ---- */
 .nums{grid-area:nu;display:flex;flex-direction:column;background:var(--lime);color:#1d1d1f;--glow:#ffffff80;--rim:#1d1d1f}
@@ -219,8 +220,7 @@ h3{font-size:var(--m);letter-spacing:-.02em;line-height:1.35}
 .side canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .side .lbl{color:#fff;margin-bottom:8px}
 .side strong{display:block;max-width:11ch;font-size:clamp(25px,2.3vw,var(--xl));line-height:1.05;letter-spacing:-.045em}
-.side .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.side .no{padding:3px 8px;margin-left:-8px;border-radius:8px;background:#0e102480;font:var(--s) var(--mono);letter-spacing:0}
+.side .row{display:flex;justify-content:flex-end}
 .mix{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-radius:999px;background:#0e1024a6;color:#fff;font-weight:600;font-size:var(--s);transition:background .2s}
 .mix .ico{width:15px;height:15px}
 .side :focus-visible{outline-color:#fff}
@@ -236,7 +236,7 @@ footer .ico{width:14px;height:14px}
   .links a:hover,.arrows button:hover{background:var(--ink);color:var(--tile)}
   footer a:hover{color:var(--ink);text-decoration:underline}
   .btn:hover{background:var(--lime);color:#1d1d1f}
-  button.pill:hover{rotate:-18deg;background:var(--lime)}
+  .lamp:hover{rotate:-18deg;background:var(--lime)}
   .mix:hover{background:#0e1024}
   .proj:hover{transform:translateY(-4px);box-shadow:0 30px 50px -22px #00000047}
   .proj:hover h3 .ico{rotate:45deg;background:var(--lime);color:#1d1d1f}
@@ -268,7 +268,7 @@ footer .ico{width:14px;height:14px}
   .house{min-height:300px}
   .nums .slide{--third:calc((100% - 44px)/3)}
   .nums .slide>li{flex-basis:var(--third)}
-  .nums .slide>li:first-child{flex-basis:calc(var(--third)*2 + 22px)}
+  .nums .slide>.wide{flex-basis:calc(var(--third)*2 + 22px)}
   .ach .arrows{display:none}
   .wins{align-items:flex-start;overflow:visible}
   .wins>li{flex:1 1 0}
@@ -282,7 +282,7 @@ footer .ico{width:14px;height:14px}
   .bento{display:flex;flex-direction:column;--gap:14px}
   .intro{padding:24px 22px}
   .house{height:200px;min-height:0}
-  .nums .slide>li,.nums .slide>li:first-child{flex-basis:100%}
+  .nums .slide>li,.nums .slide>.wide{flex-basis:100%}
   .nums b{font-size:32px}
   .ach .arrows{display:flex}
   .wins{overflow-x:auto;align-items:flex-end}
@@ -307,7 +307,7 @@ footer .ico{width:14px;height:14px}
   .proj:hover{transform:none}
   .proj:hover .phone{translate:none}
   .scene{translate:none}
-  .chip:not(.drag):hover,button.pill:hover{rotate:none}
+  .chip:not(.drag):hover,.lamp:hover{rotate:none}
 }
 @media print{
   body{background:#fff}
@@ -359,7 +359,7 @@ footer .ico{width:14px;height:14px}
       <h1>Raghav Rathi</h1>
       <p class="role">Software Engineer</p>
       <p class="tag"><span>When you focus on the good, the good gets better</span></p>
-      <p class="bio">I started with Python backends and LLM workflows. Quietly, somewhere along the way, I became an end-to-end engineer: frontend, cloud, deploys and testing too.</p>
+      <p class="bio">I started with Python backends, LLM integration and AI workflows. Quietly, somewhere along the way, I became an end-to-end engineer: frontend, cloud, deploys and testing too.</p>
       <div class="cta">
         <a class="btn main" href="resume/" target="_blank" rel="noopener">Resume<svg class="ico" aria-hidden="true"><use href="#i-go"/></svg></a>
         <a class="btn" href="mailto:contactwithrvr@gmail.com?subject=Hello%20Raghav"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>Email me</a>
@@ -368,36 +368,33 @@ footer .ico{width:14px;height:14px}
       </div>
     </section>
 
-    <section class="t house" id="house" aria-label="Kame House, Mumbai time">
+    <section class="t house" id="house" aria-label="Kame House">
       <div class="scene">
         <img src="assets/kame-house.webp" width="1423" height="800" fetchpriority="high" alt="A small pink house on a tiny island under a sunset sky">
         <svg class="night" viewBox="0 0 1423 800" aria-hidden="true">
           <defs>
-            <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#1a1f55"/><stop offset=".62" stop-color="#4a4a9a"/><stop offset="1" stop-color="#20275f"/></linearGradient>
+            <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#0a1150" stop-opacity=".62"/><stop offset=".62" stop-color="#1c2478" stop-opacity=".34"/><stop offset="1" stop-color="#0a1048" stop-opacity=".5"/></linearGradient>
             <radialGradient id="lamp"><stop stop-color="#ffd76a" stop-opacity=".75"/><stop offset="1" stop-color="#ffb13c" stop-opacity="0"/></radialGradient>
           </defs>
-          <rect class="dark" width="1423" height="800" fill="url(#dusk)"/>
+          <rect width="1423" height="800" fill="url(#dusk)"/>
           <g fill="#fff"><circle cx="90" cy="70" r="2"/><circle cx="210" cy="150" r="1.6"/><circle cx="330" cy="50" r="2.4"/><circle cx="430" cy="230" r="1.6"/><circle cx="560" cy="110" r="2"/><circle cx="640" cy="290" r="1.5"/><circle cx="700" cy="40" r="2.6"/><circle cx="820" cy="130" r="1.6"/><circle cx="930" cy="60" r="2.2"/><circle cx="1010" cy="290" r="1.7"/><circle cx="1080" cy="110" r="2.6"/><circle cx="1200" cy="60" r="1.8"/><circle cx="1260" cy="190" r="2.2"/><circle cx="1350" cy="100" r="1.6"/><circle cx="1330" cy="320" r="2"/><circle cx="140" cy="300" r="1.8"/></g>
           <g fill="url(#lamp)"><circle cx="424" cy="565" r="90"/><circle cx="561" cy="571" r="80"/><circle cx="648" cy="590" r="95"/><circle cx="458" cy="461" r="40"/><ellipse cx="560" cy="725" rx="170" ry="34" opacity=".7"/></g>
           <g fill="#ffe08a"><path d="M403 549q21-22 42 0v43h-42z"/><path d="M544 553h33v36h-33zM639 542h18v61h-18zM452 448h12v27h-12z"/></g>
           <path d="M424 540v52M403 562h42M560 553v36M544 565h33M458 448v27" stroke="#7a4a52" stroke-width="2"/>
         </svg>
       </div>
-      <div class="bar">
-        <span class="pill">Mumbai <time id="clock"></time></span>
-        <button type="button" class="pill" id="lamp-switch" aria-pressed="false" aria-label="Night mode" title="Night mode"><svg class="ico a" aria-hidden="true"><use href="#i-moon"/></svg><svg class="ico b" aria-hidden="true"><use href="#i-sun"/></svg></button>
-      </div>
+      <button type="button" class="lamp" id="lamp-switch" aria-pressed="false" aria-label="Night mode" title="Night mode"><svg class="ico a" aria-hidden="true"><use href="#i-moon"/></svg><svg class="ico b" aria-hidden="true"><use href="#i-sun"/></svg></button>
     </section>
 
     <section class="t nums" aria-labelledby="h-nums">
       <h2 class="lbl" id="h-nums">At work</h2>
       <ul class="slide" id="work-list" tabindex="0" aria-labelledby="h-nums">
-        <li><b class="big"><span data-count="300,6000">6,000</span>+</b><p>loans at once. It used to crash past 300.</p>
+        <li class="wide"><b class="big"><span data-count="300,6000">6,000</span>+</b><p>loans at once. It used to crash past 300.</p>
           <div class="duo"><div><b>95%</b><p>less batch time</p></div><div><b>80s<span class="sr"> to </span><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg>7s</b><p>query under load</p></div></div></li>
         <li><b class="big">3 + 2</b><p>3 bank and 2 merchant integrations shipped for escrow accounts.</p></li>
         <li><b>Speech to text, self-hosted</b><p>LLM transcription and translation service in FastAPI.</p></li>
         <li><b>Rules investors write</b><p>A rule-based policy engine that checks loan risk their way.</p></li>
-        <li><b>AI for every team</b><p>AI microservices and LLM integrations that help teams add AI and work faster.</p></li>
+        <li><b>AI as services</b><p>AI microservices and LLM integrations that help teams add AI and work faster.</p></li>
         <li><b>Linux, kept healthy</b><p>Vulnerabilities cleared from servers, packages and projects. Supervisor, configs, logs and monitoring looked after.</p></li>
         <li><b>OCR with privacy</b><p>Reads images and PDFs, and masks personal details.</p></li>
         <li><b>Books that match</b><p>Multi-tenant reconciliation engine, moved to Python.</p></li>
@@ -425,7 +422,7 @@ footer .ico{width:14px;height:14px}
       <ul class="slide wins" id="wins">
         <li><b>Top 4%</b><p>on Code360, by Coding Ninjas</p><a href="https://www.naukri.com/code360/profile/withrvr" target="_blank" rel="noopener noreferrer">Master badge<svg class="ico" aria-hidden="true"><use href="#i-go"/></svg></a></li>
         <li><b>400+</b><p>problems solved, contest rating 1,563</p><a href="https://leetcode.com/u/withrvr/" target="_blank" rel="noopener noreferrer">LeetCode<svg class="ico" aria-hidden="true"><use href="#i-go"/></svg></a></li>
-        <li><b>GFF 2025</b><p>Recognized for the Direct Assignment and Securitization project</p><a href="https://www.linkedin.com/posts/withrvr_finternet-tokenisation-financialinnovation-activity-7382068576091873280-1n9Y/" target="_blank" rel="noopener noreferrer">Global Fintech Festival<svg class="ico" aria-hidden="true"><use href="#i-go"/></svg></a></li>
+        <li><b>GFF 2025</b><p>Direct Assignment / Securitization project presented</p><a href="https://www.linkedin.com/posts/withrvr_finternet-tokenisation-financialinnovation-activity-7382068576091873280-1n9Y/" target="_blank" rel="noopener noreferrer">Global Fintech Festival<svg class="ico" aria-hidden="true"><use href="#i-go"/></svg></a></li>
       </ul>
       <div class="arrows">
         <button type="button" data-move="wins,-1" aria-label="Previous achievement"><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
@@ -504,13 +501,12 @@ footer .ico{width:14px;height:14px}
         <strong>RiVeR goes with flow ~~</strong>
       </div>
       <div class="row">
-        <span class="no" id="no"></span>
         <button type="button" class="mix" id="shuffle"><svg class="ico" aria-hidden="true"><use href="#i-mix"/></svg>Shuffle</button>
       </div>
     </section>
   </main>
 
-  <footer><span>© <span id="year">2026</span> Raghav Rathi</span><span><a href="https://github.com/withrvr" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-gh"/></svg>github.com/withrvr</a> · v4.1.0</span></footer>
+  <footer><span>© <span id="year">2026</span> Raghav Rathi</span><span><a href="https://github.com/withrvr" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-gh"/></svg>github.com/withrvr</a> · v4.1.1</span></footer>
 </div>
 
 <script>
@@ -584,20 +580,18 @@ $('#copy').addEventListener('click', function(){
   navigator.clipboard.writeText(mail).then(function(){ done('Email address copied', true); }, failed);
 });
 
-/* ---- Kame House: Mumbai time, and a light switch for the whole page ---- */
-var clock = $('#clock'), lamp = $('#lamp-switch');
-function tick(){
-  clock.textContent = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit' }).format(new Date());
-  setTimeout(tick, 60000 - Date.now() % 60000 + 50);
-}
-tick();
+/* ---- Kame House: a light switch for the whole page ---- */
+var lamp = $('#lamp-switch');
 function isNight(){ return root.dataset.theme === 'night'; }
 function paintTheme(){
   lamp.setAttribute('aria-pressed', String(isNight()));
   $('meta[name=theme-color]').content = isNight() ? '#0d0f1d' : '#f5f5f7';
 }
 function flip(){
+  root.classList.add('flip');                          /* every colour changes at once, none fades in late */
   if (isNight()) delete root.dataset.theme; else root.dataset.theme = 'night';
+  void root.offsetWidth;
+  root.classList.remove('flip');
   try { localStorage.setItem('theme', isNight() ? 'night' : 'day'); } catch (e) { /* private mode: lasts for this visit */ }
   paintTheme();
 }
@@ -626,21 +620,46 @@ $$('[data-count]').forEach(function(el){
   }, 1);
 });
 
-/* ---- sliders: the list itself scrolls (swipe works), arrows move it by one and wrap at the ends ---- */
+/* ---- sliders: the list itself scrolls, so swiping works. An arrow always slides one card in its own direction.
+   At the end of the row a card from the far side is moved round first, so it goes on and never rewinds ---- */
 $$('[data-move]').forEach(function(btn){
-  var to = btn.dataset.move.split(','), list = document.getElementById(to[0]), by = +to[1];
+  var to = btn.dataset.move.split(','), list = document.getElementById(to[0]), next = +to[1] > 0;
+  function at(li){ return li.offsetLeft - list.firstElementChild.offsetLeft; }
+  function after(li){ return next ? li.nextElementSibling : li.previousElementSibling; }
   btn.addEventListener('click', function(){
-    var end = list.scrollWidth - list.clientWidth, here = list.dataset.to ? +list.dataset.to : list.scrollLeft;
-    /* where each item can come to rest: several may share the last stop when more than one is visible */
-    var stops = Array.prototype.map.call(list.children, function(li){ return Math.min(end, li.offsetLeft - list.children[0].offsetLeft); })
-      .filter(function(x, i, all){ return !i || x - all[i - 1] > 4; });
-    var now = 0;
-    stops.forEach(function(x, i){ if (Math.abs(x - here) < Math.abs(stops[now] - here)) now = i; });
-    var next = stops[(now + by + stops.length) % stops.length];
-    list.dataset.to = next;                            /* quick clicks count from the target, not from mid-scroll */
-    clearTimeout(list.rest);
-    list.rest = setTimeout(function(){ delete list.dataset.to; }, 700);
-    list.scrollTo({ left: next, behavior: calm() ? 'auto' : 'smooth' });
+    var cards = Array.prototype.slice.call(list.children), x = list.scrollLeft, end = list.scrollWidth - list.clientWidth;
+    /* quick clicks count from the card we are heading to, not from mid-slide */
+    var here = list.goal || cards.reduce(function(a, b){ return Math.abs(at(b) - x) < Math.abs(at(a) - x) ? b : a; });
+    var goal = after(here);
+    list.style.scrollSnapType = 'none';                /* no snapping while cards move */
+    for (var i = cards.length; i && (!goal || at(goal) > end + 1); i--) {
+      var round = next ? list.firstElementChild : list.lastElementChild, was = at(here);
+      if (round === here) break;
+      /* only move a card nobody can see: after very quick clicks, finish the slide first */
+      x = next ? Math.max(x, at(round.nextElementSibling)) : Math.max(0, Math.min(x, at(round) - list.clientWidth));
+      if (next) list.append(round); else list.prepend(round);
+      x += at(here) - was;                             /* what is on screen stays where it was */
+      goal = after(here);
+    }
+    if (!goal) return;
+    list.goal = goal;
+    slide(list, x, at(goal));
+  });
+});
+/* own animation, because browsers can stop their built-in one halfway when cards move during it */
+function slide(list, from, to){
+  var t0 = performance.now(), ms = calm() ? 0 : 480;
+  cancelAnimationFrame(list.run);
+  (function step(t){
+    var k = ms ? clamp((t - t0) / ms, 0, 1) : 1;
+    list.scrollLeft = from + (to - from) * (1 - Math.pow(1 - k, 3));
+    if (k < 1) list.run = requestAnimationFrame(step); else letGo(list);
+  })(t0);
+}
+function letGo(list){ cancelAnimationFrame(list.run); list.goal = null; list.style.scrollSnapType = ''; }
+$$('.slide').forEach(function(list){                    /* a finger or wheel takes over at once */
+  ['wheel', 'touchstart'].forEach(function(type){
+    list.addEventListener(type, function(){ if (list.goal) letGo(list); }, { passive: true });
   });
 });
 
@@ -747,11 +766,10 @@ $$('.chip').forEach(function(chip){
   });
 });
 
-/* ---- side quest: a river, a sun and a paper boat, all drawn from the number under them.
-   The number starts as the visitor's date (DDMM); the same number always draws the same river.
+/* ---- side quest: a river, a sun and a paper boat. The date picks today's river, Shuffle picks another.
    It flows for a few seconds when it comes into view, then rests until hovered or shuffled. ---- */
 (function(){
-  var tile = $('#side'), cv = tile.querySelector('canvas'), g = cv.getContext('2d'), label = $('#no');
+  var tile = $('#side'), cv = tile.querySelector('canvas'), g = cv.getContext('2d');
   if (!g) return;
   var W = 1, H = 1, num, art, clockT = 0, last = 0, until = 0, over = false, visible = false, running = false;
   var MOODS = [                                        /* sky top, sky low, sun, hills, water */
@@ -759,11 +777,10 @@ $$('.chip').forEach(function(chip){
     ['#123a5c', '#7ed9c3', '#fff3b0', ['#2f7f79', '#1d5560', '#0f2f42'], ['#c3f53c', '#35c9b0', '#2f7bff', '#7ce0ff']],
     ['#3a1c5e', '#ff6fa5', '#ffd23c', ['#7a2f78', '#4c2260', '#241540'], ['#ffd23c', '#ff8a5c', '#c65cff', '#6d6dff']],
     ['#101a48', '#4f6de0', '#f4f6ff', ['#2b3b8c', '#1c2866', '#0f1640'], ['#c3f53c', '#6fd6ff', '#8f8cff', '#4a6cff']]];
-  function two(n){ return ('0' + n).slice(-2); }
   function random(seed){ return function(){ seed = seed * 48271 % 2147483647; return seed / 2147483647; }; }
   function plan(n){
-    num = n; label.textContent = 'No. ' + n;
-    var r = random(+n * 7919 + 17);
+    num = n;
+    var r = random(n * 7919 + 17);
     for (var i = 0; i < 4; i++) r();
     art = { mood: MOODS[Math.floor(r() * MOODS.length)], sun: .56 + r() * .28, sunY: r() * .07, size: .12 + r() * .05, horizon: .47 + r() * .05,
       bend: (.16 + r() * .16) * (r() < .5 ? -1 : 1), turns: 4.2 + r() * 2.6, phase: r() * 6.28, boat: .34 + r() * .16,
@@ -795,7 +812,7 @@ $$('.chip').forEach(function(chip){
     /* water: strands side by side, each one a colour of the mood, sliding along the bend */
     var top = hy + H * .1, count = 30, rows = 26;
     for (i = 0; i < count; i++) {
-      var u = i / (count - 1), tone = m[4][Math.floor(u * 11 + num * 1) % m[4].length];
+      var u = i / (count - 1), tone = m[4][Math.floor(u * 11 + num) % m[4].length];
       g.fillStyle = tone; g.globalAlpha = .62 + .38 * Math.sin(i * 2.4 + clockT * .9);
       g.beginPath();
       for (var side = 0; side < 2; side++) for (var q = 0; q <= rows; q++) {
@@ -835,12 +852,12 @@ $$('.chip').forEach(function(chip){
   }
   $('#shuffle').addEventListener('click', function(){
     var n;
-    do n = ('000' + Math.floor(Math.random() * 1e4)).slice(-4); while (n === num);
+    do n = Math.floor(Math.random() * 1e4); while (n === num);
     plan(n); draw(); flow(4500);
   });
   tile.addEventListener('pointerenter', function(e){ if (e.pointerType === 'mouse') { over = true; flow(0); } });
   tile.addEventListener('pointerleave', function(){ over = false; });
-  plan(two(now.getDate()) + two(now.getMonth() + 1));
+  plan(now.getDate() * 100 + now.getMonth() + 1);
   fit();
   if ('ResizeObserver' in window) new ResizeObserver(fit).observe(tile); else addEventListener('resize', fit);
   if ('IntersectionObserver' in window) new IntersectionObserver(function(list){
