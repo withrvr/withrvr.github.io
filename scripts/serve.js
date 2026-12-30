@@ -4,6 +4,7 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { dirname, extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { fill, NAME } from './resume.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const types = {
@@ -17,7 +18,10 @@ export function serve(port = 0) {
     try { path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)); } catch { path = '/404.html'; }
     if (path.endsWith('/')) path += 'index.html';
     try {
-      const body = await readFile(join(root, path));
+      let body = await readFile(join(root, path));
+      if (path === '/resume/index.html') {
+        try { body = fill(String(body), process.env[NAME]); } catch (error) { res.writeHead(500, { 'content-type': types['.txt'] }).end(error.message); return; }
+      }
       res.writeHead(200, { 'content-type': types[extname(path)] ?? 'application/octet-stream' }).end(body);
     } catch {
       res.writeHead(404, { 'content-type': types['.html'] }).end(await readFile(join(root, '404.html')));

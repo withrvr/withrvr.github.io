@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, statSync } from 'node:fs';
+import { fill } from '../scripts/resume.js';
 
 const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 const flat = (s) => s.replace(/\s+/g, ' ');
@@ -86,12 +88,26 @@ test('loads fast: the hero never waits for scripts and nothing jumps', async ({ 
 test('resume, 404 and every local file the pages use exist', async ({ page, request }) => {
   expect((await request.get('/nope')).status()).toBe(404);
   expect(await (await request.get('/nope')).text()).toContain('wrong turn');
-  const resume = read('resume/index.html');
-  expect(new Set(resume.match(/https:\/\/drive\.google\.com[^"]+/g)).size).toBe(1);
   await page.goto('/');
   await expect(page.getByRole('link', { name: 'Resume' })).toHaveAttribute('href', 'resume/');
   const local = await page.evaluate(() => [...document.querySelectorAll('[href],[src]')].map((e) => new URL(e.getAttribute('href') ?? e.getAttribute('src'), location.href)).filter((u) => u.origin === location.origin).map((u) => u.pathname));
   for (const path of new Set([...local, '/assets/og.jpg', '/robots.txt', '/sitemap.xml', '/llms-full.txt'])) expect((await request.get(path)).status(), path).toBe(200);
+});
+
+test('the resume link comes from the GitHub variable and is never in the repo', async ({ page }) => {
+  await page.route('https://example.com/**', (route) => route.fulfill({ body: 'the resume' }));
+  await page.goto('/resume/');
+  await page.waitForURL('https://example.com/cv?a=1&b=2');
+
+  const template = read('resume/index.html');
+  expect(template.match(/%RESUME_URL%/g)).toHaveLength(2);
+  expect(fill(template, ' https://example.com/x ')).not.toContain('%RESUME_URL%');
+  expect(fill(template, 'https://example.com/"><script>')).not.toContain('"><script>');
+  for (const bad of [undefined, '', 'resume.pdf', 'http://example.com', 'javascript:alert(1)']) expect(() => fill(template, bad)).toThrow(/NEXT_PUBLIC_RESUME_URL/);
+
+  expect(read('.github/workflows/deploy.yml')).toContain('NEXT_PUBLIC_RESUME_URL: ${{ vars.NEXT_PUBLIC_RESUME_URL }}');
+  const files = execFileSync('git', ['ls-files', '-co', '--exclude-standard', '*.html', '*.txt', '*.md', '*.js', '*.yml', '.env.example'], { encoding: 'utf8' }).trim().split('\n').filter((f) => existsSync(f));
+  expect(files.filter((f) => /(drive|docs)\.google\.com\/\w/.test(readFileSync(f, 'utf8')))).toEqual([]);
 });
 
 test('everything the site serves is staged by the deploy workflow', () => {

@@ -1,7 +1,7 @@
 name: Deploy to GitHub Pages
 
 # Static site: the files below are committed as-is and there is no build step.
-# This runs the checks, stages the files, and hands them to GitHub Pages.
+# This runs the checks, stages the files, adds the resume link, and hands them to GitHub Pages.
 
 on:
   push:
@@ -36,6 +36,12 @@ jobs:
         run: |
           mkdir -p _site
           cp -r index.html 404.html robots.txt sitemap.xml llms.txt llms-full.txt favicon.ico assets resume _site/
+      # The link is never committed. Set it under Settings > Secrets and variables > Actions > Variables.
+      # Without it the deploy stops here and the site that is already live stays up.
+      - name: Add the resume link
+        env:
+          NEXT_PUBLIC_RESUME_URL: ${{ vars.NEXT_PUBLIC_RESUME_URL }}
+        run: node scripts/resume.js _site
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site

@@ -16,7 +16,8 @@ Everything from the full design review
   loans at once to bank integrations, speech to text and Linux servers.
 - Tap the WhatsApp phone to see the next of five example messages.
 - Role, Resume, Email and copy-address buttons in the hero. The header keeps X and LinkedIn, and GitHub is in the footer.
-- `/resume` is back. It was lost in 4.0.0.
+- `/resume` is back. It was lost in 4.0.0. Its link comes from the `NEXT_PUBLIC_RESUME_URL` GitHub
+  variable again, and is no longer in the code.
 - Night mode, switched on at Kame House, with lit windows and stars. Mumbai time beside it.
 - typerush card is a playable typing test.
 - `404.html`, `robots.txt`, `sitemap.xml`, structured data and a link preview image with name and role.

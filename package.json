@@ -6,7 +6,7 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "start": "node scripts/serve.js",
+    "start": "node --env-file-if-exists=.env.local scripts/serve.js",
     "lint": "html-validate index.html 404.html resume/index.html",
     "test": "npm run lint && playwright test",
     "images": "node scripts/images.js"

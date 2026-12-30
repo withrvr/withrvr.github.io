@@ -21,7 +21,7 @@ One small bento-grid page: no framework, no build step, nothing loaded from othe
 | File | What it is |
 | --- | --- |
 | `index.html` | The whole page: HTML, CSS and JS |
-| `resume/index.html` | Sends `/resume` to the resume PDF. The link lives only here |
+| `resume/index.html` | Sends `/resume` to the resume. The link itself is not in the repo, see below |
 | `404.html` | Page for wrong addresses |
 | `llms.txt`, `llms-full.txt` | Plain-text versions for AI agents, per [llmstxt.org](https://llmstxt.org) |
 | `robots.txt`, `sitemap.xml` | For search engines |
@@ -44,6 +44,9 @@ HTML order is the phone and screen-reader order. Wider screens place each tile b
 Edit `index.html` and open it in a browser, or run `npm start` for http://localhost:8080
 (the Resume button needs this one).
 
+- **Resume link:** on GitHub, open Settings > Secrets and variables > Actions > Variables and set
+  `NEXT_PUBLIC_RESUME_URL`. Then run "Deploy to GitHub Pages" from the Actions tab. If it is missing,
+  the deploy stops and the live site stays as it was. For local use, copy `.env.example` to `.env.local`.
 - Keep `llms.txt` and `llms-full.txt` in step. The tests compare the main facts.
 - The current job's length, the Mumbai time and the year update themselves.
 - After a visible change, run `npm run images` to redraw the README screenshot and link preview.
