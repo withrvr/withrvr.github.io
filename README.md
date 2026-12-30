@@ -1,43 +1,80 @@
-# Raghav Rathi ~ Software Engineer (v4.0.0)
+# Raghav Rathi ~ Software Engineer (v4.1.0)
 
 Personal portfolio of **Raghav Rathi**, RiVeR / [@withrvr](https://github.com/withrvr).
-One small bento-grid page: no framework, no build step.
+One small bento-grid page: no framework, no build step, nothing loaded from other sites.
 
 **Live:** https://withrvr.github.io
 
-![Bento-grid portfolio: name and tagline beside a Kame House banner, then toolkit, achievements, projects, experience and education tiles](docs/screenshot.png)
+![Bento-grid portfolio: name and role beside a small island house, then toolkit, achievements and work results, three projects with a river poster, and experience and education](docs/screenshot.jpg)
+
+## Things to try
+
+- **Kame House:** press the moon to switch the whole page to night. It is remembered.
+- **typerush:** click the terminal and type. It is a real test, with speed and accuracy.
+- **Toolkit:** pull a chip anywhere with the mouse. It springs back.
+- **Side quest:** the number is the river. It starts as today's date (DDMM), and the same number always draws the same picture.
 
 ## Files
 
 | File | What it is |
 | --- | --- |
 | `index.html` | The whole page: HTML, CSS and JS |
-| `llms.txt` | Plain-text mirror for AI agents, per [llmstxt.org](https://llmstxt.org) |
-| `llms-full.txt` | The detailed version: work, projects, skills, writing and education |
-| `favicon.ico` | Fallback tab icon |
-| `assets/` | Banner, profile photo, tab icons and the link preview image |
+| `resume/index.html` | Sends `/resume` to the resume PDF. The link lives only here |
+| `404.html` | Page for wrong addresses |
+| `llms.txt`, `llms-full.txt` | Plain-text versions for AI agents, per [llmstxt.org](https://llmstxt.org) |
+| `robots.txt`, `sitemap.xml` | For search engines |
+| `assets/` | Banner, profile picture, icons, link preview image and the Inter font |
+| `tests/`, `scripts/` | Checks, a preview server and the image generator. Not deployed |
+
+## Layout
+
+HTML order is the phone and screen-reader order. Wider screens place each tile by name with
+`grid-template-areas`, so moving a tile means editing the map at the top of the bento CSS.
+
+| Width | Layout |
+| --- | --- |
+| 1080px and up | 12 columns. Results tile above Side quest in the last column |
+| 621 to 1079px | 6 columns. Achievements across, then projects and Side quest as a 2 x 2 |
+| 620px and below | One column. Projects swipe sideways |
 
 ## Editing
 
-Edit `index.html` directly and open it in a browser to preview. Keep `llms.txt`
-and `llms-full.txt` in step when the content changes.
+Edit `index.html` and open it in a browser, or run `npm start` for http://localhost:8080
+(the Resume button needs this one).
 
-- The current job's duration is calculated on every visit, so it never needs updating.
-- The "Side quest" poster is generated in the browser and changes daily.
-- To change the banner or photo, replace the file in `assets/` under the same name.
+- Keep `llms.txt` and `llms-full.txt` in step. The tests compare the main facts.
+- The current job's length, the Mumbai time and the year update themselves.
+- After a visible change, run `npm run images` to redraw the README screenshot and link preview.
+- For a release, change the version in `package.json`, `index.html` (footer), this file and `CHANGELOG.md`.
+
+## Checks
+
+```sh
+npm ci
+npx playwright install chromium
+npm test
+```
+
+This validates the HTML and drives the page in Chromium: layout at 11 widths, accessibility and
+contrast in day and night, print, touch, keyboard, reduced motion, no JavaScript, and every
+interactive tile.
 
 ## Deploy
 
-`.github/workflows/deploy.yml` publishes the items above to GitHub Pages on
-every push to `main`.
+`checks.yml` runs on every pull request. On a push to `main`, `deploy.yml` runs the same checks,
+publishes to GitHub Pages, and tags the version if it is new.
 
 ## Credit
 
-The layout and interactions take their direction from the bento portfolio in
+The design direction comes from the bento portfolio (068) in
 [Claude-Opus-5.5-100-HTML-Files](https://github.com/MiaAI-Lab/Claude-Opus-5.5-100-HTML-Files)
-by MiaAI-Lab. Brand icons are from [Simple Icons](https://simpleicons.org).
+by MiaAI-Lab: palette, tile style, cursor light, toolkit chips and the idea of a daily poster.
+The poster, chips, achievements and motion code here were rewritten for v4.1.0.
+
+Brand icons are from [Simple Icons](https://simpleicons.org). The font is
+[Inter](https://rsms.me/inter/), under the [SIL Open Font License](assets/inter-LICENSE.txt).
 
 ## License
 
-Code is [MIT](LICENSE) © Raghav Rathi. The banner and profile artwork are not
-covered by that license.
+Code is [MIT](LICENSE) © Raghav Rathi. That does not cover the banner and profile artwork, which
+show places and characters from Dragon Ball and belong to their respective owners.

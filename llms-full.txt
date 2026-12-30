@@ -16,14 +16,14 @@ This is the detailed version of https://withrvr.github.io/llms.txt.
 - LeetCode: https://leetcode.com/u/withrvr/
 - Code360: https://www.naukri.com/code360/profile/withrvr
 - crates.io: https://crates.io/crates/typerush
-- Email: use the mail icon in the portfolio header
+- Resume: https://withrvr.github.io/resume/
+- Email: use the Email me button on the portfolio
 
 ## About
 
-By title, a Backend Software Engineer who started doing LLM integration and AI
-workflows. Quietly, somewhere along the way, I turned into an end to end
-Software Engineer. Frontend, cloud, DevOps and deploys, QA and testing,
-planning, architecture, implementation, manage all of it.
+I started with Python backends and LLM workflows. Quietly, somewhere along the
+way, I became an end-to-end Software Engineer: frontend, cloud, DevOps and
+deploys, QA and testing, planning, architecture and implementation.
 
 ### A normal day
 
@@ -136,7 +136,8 @@ your computer. Built with Claude Code, with binaries built in CI. MIT licensed.
 
 https://github.com/withrvr/collections-workflow
 
-An ERP collections reporting service. Upload a workbook of customers, invoices,
+A learning project: running a local Ollama model inside a real FastAPI service.
+It is an ERP collections reporting service. Upload a workbook of customers, invoices,
 payments and region mapping to get the overdue position by invoice, region and
 customer, along with a data quality and exception report so nothing is silently
 dropped. Each exception comes with its cause, impact and suggested fix, and a
@@ -201,7 +202,9 @@ dynamic profile URLs, PostgreSQL, a Redis leaderboard and Celery background jobs
 https://github.com/withrvr/withrvr.github.io
 
 Four versions so far: React and Vite (v1), Next.js (v2), a CRT terminal (v3) and
-the current bento grid in one HTML page (v4).
+the current bento grid in one HTML page (v4), with a playable typing test, a
+night mode switched on at the house in the banner, and a poster that draws a new
+river every day.
 
 ## Writing
 
