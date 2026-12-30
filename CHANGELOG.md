@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ### Fixed
 
 - Firefox: the banner photo disappeared at night and only the lights were left.
+- The house changed almost a second later than the rest of the page when switching day and night.
 
 ## [4.1.0] - 2026-12-30
 

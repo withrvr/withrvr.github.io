@@ -178,6 +178,26 @@ test('night: the house is still there, only darker @firefox', async ({ page }) =
   expect(night.mean).toBeLessThan(day.mean * .55);
 });
 
+test('day and night: the house changes in the same frame as the page, with no fade of its own @firefox', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForTimeout(900); // tiles have risen in
+  for (const theme of ['night', 'day']) {
+    const { atOnce, later, fading } = await page.evaluate(() => new Promise((done) => {
+      const look = () => [...document.querySelectorAll('.scene img, .night, .t, .btn, .links a, .arrows button, .chip, h3 .ico')].map((el) => { const s = getComputedStyle(el); return [s.filter, s.opacity, s.color, s.backgroundColor].join(); });
+      new MutationObserver((_, watch) => {
+        watch.disconnect();
+        requestAnimationFrame(() => {
+          const atOnce = look(), fading = document.getAnimations().filter((a) => a instanceof CSSTransition && a.effect.target?.id !== 'lamp-switch').map((a) => `${a.effect.target.className} ${a.transitionProperty}`);
+          setTimeout(() => done({ atOnce, later: look(), fading }), 1200);
+        });
+      }).observe(document.documentElement, { attributeFilter: ['data-theme'] });
+      document.querySelector('#lamp-switch').click();
+    }));
+    expect(atOnce, theme).toEqual(later);
+    expect(fading, theme).toEqual([]);
+  }
+});
+
 test('dates: tenure and year', async ({ browser }) => {
   const page = await (await browser.newContext({ timezoneId: 'America/New_York' })).newPage();
   await page.clock.install({ time: new Date('2027-07-15T04:30:00Z') });

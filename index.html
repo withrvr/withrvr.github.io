@@ -108,10 +108,11 @@ h1{font-size:clamp(44px,5.4vw,76px);line-height:.95;letter-spacing:-.06em}
 .house{grid-area:ho;padding:0;overflow:hidden;container-type:size;background:#3a4fa8;--glow:transparent}
 .scene{--w:max(106cqw,188.6cqh);position:absolute;width:var(--w);aspect-ratio:1423/800;left:calc((100cqw - var(--w))*var(--fx,.36));top:calc((100cqh - var(--w)*.5622)*.62);translate:var(--px,0) var(--py,0);transition:translate .3s ease-out}
 .scene>*{position:absolute;inset:0;width:100%;height:100%}
-/* night: a filter dims the photo, then the lights go on top. No blend modes: Firefox loses the photo with them */
-.scene img{transition:filter .8s}
+/* night: a filter dims the photo, then the lights go on top. No blend modes: Firefox loses the photo with them.
+   No fade of its own either: the house changes in the same frame as the page, inside the growing circle */
 [data-theme=night] .scene img{filter:brightness(.46) saturate(1.15)}
-.night{opacity:0;transition:opacity .8s}
+.night{opacity:0}
+.flip *{transition:none!important}
 [data-theme=night] .night{opacity:1}
 .lamp{position:absolute;z-index:4;right:12px;bottom:12px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fffffff0;color:#1d1d1f;transition:rotate .5s var(--ease),background .2s}
 .lamp .b{display:none}
@@ -587,7 +588,10 @@ function paintTheme(){
   $('meta[name=theme-color]').content = isNight() ? '#0d0f1d' : '#f5f5f7';
 }
 function flip(){
+  root.classList.add('flip');                          /* every colour changes at once, none fades in late */
   if (isNight()) delete root.dataset.theme; else root.dataset.theme = 'night';
+  void root.offsetWidth;
+  root.classList.remove('flip');
   try { localStorage.setItem('theme', isNight() ? 'night' : 'day'); } catch (e) { /* private mode: lasts for this visit */ }
   paintTheme();
 }
