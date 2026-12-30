@@ -75,7 +75,7 @@ small{font-size:var(--s);color:var(--dim)}
   grid-template-rows:minmax(332px,auto) auto repeat(2,minmax(200px,auto)) auto;
   grid-template-areas:
     "in in in in in in in ho ho ho ho ho"
-    "to to to to to ac ac ac ac nu nu nu"
+    "to to to to to to ac ac ac nu nu nu"
     "wa wa wa ty ty ty ty ty ty si si si"
     "wa wa wa cw cw cw cw cw cw si si si"
     "ex ex ex ex ex ex ex ex ed ed ed ed"}
@@ -118,16 +118,17 @@ button.pill{width:40px;height:40px;padding:0;justify-content:center;transition:r
 button.pill .b{display:none}
 [data-theme=night] button.pill .a{display:none}[data-theme=night] button.pill .b{display:block}
 
-/* ---- numbers ---- */
+/* ---- at work ---- */
 .nums{grid-area:nu;display:flex;flex-direction:column;background:var(--lime);color:#1d1d1f;--glow:#ffffff80;--rim:#1d1d1f}
-.nums .lbl,.nums dd{color:#3d4620}
-.nums dl{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin-top:auto}
-.nums div{display:flex;flex-direction:column}
-.nums div:first-child{grid-column:1/-1;padding-bottom:14px;border-bottom:1px solid #1d1d1f26}
-.nums dt{font-size:var(--l);font-weight:700;letter-spacing:-.045em;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
-.nums div:first-child dt{font-size:clamp(46px,4.4vw,60px);line-height:1;margin-bottom:6px}
-.nums dd{font-size:var(--s);line-height:1.4}
-.nums .ico{display:inline-block;width:.8em;height:.8em;vertical-align:-.06em;margin:0 .1em}
+.nums .lbl,.nums p{color:#3d4620}
+.nums .arrows button{background:#1d1d1f1c}
+.nums b{display:block;font-size:clamp(28px,2.5vw,34px);font-weight:700;letter-spacing:-.05em;line-height:1.04;font-variant-numeric:tabular-nums}
+.nums p{margin-top:8px;font-size:var(--s);line-height:1.45}
+.nums .big{font-size:clamp(44px,3.7vw,54px);line-height:1}
+.nums .duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px;padding-top:12px;border-top:1px solid #1d1d1f26}
+.nums .duo b{font-size:var(--l);line-height:1.2;white-space:nowrap}
+.nums .duo p{margin-top:0}
+.nums .duo .ico{display:inline-block;width:.8em;height:.8em;vertical-align:-.06em;margin:0 .1em}
 
 /* ---- experience and education ---- */
 .exp{grid-area:ex}
@@ -145,16 +146,16 @@ h3{font-size:var(--m);letter-spacing:-.02em;line-height:1.35}
 .edu h3 small{font-weight:400;letter-spacing:0;align-self:center}
 .edu p{font-size:var(--s);color:var(--dim)}
 
-/* ---- achievements ---- */
+/* ---- sliders: achievements and work. Swipe, scroll or use the arrows ---- */
 .ach{grid-area:ac;display:flex;flex-direction:column}
 .arrows{position:absolute;top:16px;right:18px;display:flex;gap:4px}
 .arrows button{position:relative;width:28px;height:28px;border-radius:50%;background:var(--soft);display:grid;place-items:center;transition:background .2s,color .2s}
 .arrows button::after{content:"";position:absolute;inset:-6px -2px}
 .arrows .ico{width:14px;height:14px}
-.wins{flex:1;display:flex;align-items:flex-end;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -8px -8px;padding:8px;scroll-padding:8px}
-.wins::-webkit-scrollbar{display:none}
-.wins li{flex:0 0 100%;scroll-snap-align:start}
-.wins b{display:block;font-size:clamp(46px,4.4vw,60px);font-weight:700;letter-spacing:-.06em;line-height:1.05}
+.slide{position:relative;flex:1;display:flex;align-items:flex-end;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -8px -8px;padding:8px;scroll-padding:8px}
+.slide::-webkit-scrollbar{display:none}
+.slide>li{flex:0 0 100%;min-width:0;scroll-snap-align:start}
+.wins b{display:block;font-size:clamp(44px,3.7vw,54px);font-weight:700;letter-spacing:-.06em;line-height:1.05}
 .wins p{margin:6px 0 10px;line-height:1.45;color:var(--dim)}
 .wins a{display:inline-flex;align-items:center;gap:6px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--leaf)}
 .wins .ico{width:14px;height:14px}
@@ -174,13 +175,20 @@ h3{font-size:var(--m);letter-spacing:-.02em;line-height:1.35}
 .cw{grid-area:cw;background:var(--lilac)}
 .ty,.cw{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:center}
 
-/* whatsapp-skills: a messy note becomes a message */
-.phone{position:relative;flex:1;display:flex;min-height:236px;margin:20px auto -22px;width:min(100%,236px);padding:7px 7px 0;border-radius:32px 32px 0 0;background:#1d1d1f;box-shadow:0 20px 40px -14px #0006;transition:translate .5s var(--ease)}
-.chat{flex:1;padding:38px 10px 10px;border-radius:26px 26px 0 0;background:#e8e2d8;color:#1d1d1f;font-size:12px;line-height:1.4;display:flex;flex-direction:column;gap:7px;overflow:hidden}
-.phone::before{content:"Boss";position:absolute;inset:7px 7px auto;height:30px;padding-left:14px;border-radius:26px 26px 0 0;background:#0f6b5c;color:#fff;font:600 12px/30px Inter,sans-serif}
-.chat span{max-width:88%;padding:6px 9px;border-radius:12px;background:#fff;align-self:flex-start}
-.chat .out{align-self:flex-end;background:#d8fdd2}
-.note{position:absolute;z-index:1;left:-16px;bottom:22px;max-width:150px;padding:7px 11px;border-radius:12px 12px 12px 3px;background:var(--lime);color:#1d1d1f;font-size:12px;line-height:1.35;font-weight:600;rotate:-4deg;box-shadow:0 8px 18px -8px #0007}
+/* whatsapp-skills: a messy note becomes a message. Tap the phone for another */
+.phone{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;min-height:236px;margin:20px auto -22px;width:min(100%,236px);padding:7px 7px 0;border-radius:32px 32px 0 0;background:#1d1d1f;color:#1d1d1f;font-size:12px;line-height:1.4;text-align:left;box-shadow:0 20px 40px -14px #0006;transition:translate .5s var(--ease)}
+.phone:focus-visible{outline-offset:4px;box-shadow:none}
+.phone span{display:block}
+.phone .to{display:flex;justify-content:space-between;padding:0 14px;border-radius:26px 26px 0 0;background:#0f6b5c;color:#fff;font-weight:600;line-height:30px}
+.phone .to em{font-style:normal;font-weight:400}
+.phone .chat{flex:1;display:flex;flex-direction:column;gap:7px;padding:8px 10px 10px;background:#e8e2d8}
+.chat>span{max-width:88%;padding:6px 9px;border-radius:12px;background:#fff;align-self:flex-start}
+.chat>.out{align-self:flex-end;background:#d8fdd2}
+.phone .note{position:absolute;left:-16px;bottom:14px;max-width:158px;padding:7px 11px;border-radius:12px 12px 12px 3px;background:var(--lime);line-height:1.35;font-weight:600;rotate:-4deg;box-shadow:0 8px 18px -8px #0007}
+.phone.new .note{animation:pop .4s var(--ease) both}
+.phone.new .out{animation:pop .4s .35s var(--ease) both}
+.phone.new .in{animation:pop .4s 1s var(--ease) both}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.94)}}
 
 /* typerush: a real typing test */
 .term{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:148px;padding:16px 18px;border-radius:16px;background:var(--deep);color:#8f96c4;font:var(--s)/1.6 var(--mono);letter-spacing:0;cursor:text}
@@ -200,10 +208,8 @@ h3{font-size:var(--m);letter-spacing:-.02em;line-height:1.35}
 .tools{grid-area:to;display:flex;flex-direction:column}
 .tools.up{z-index:5}
 .tools .lbl i{display:none}
-.tools>ul{flex:1;display:grid;gap:8px;align-content:space-around}
-.tools>ul>li{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:8px;font-size:var(--s);color:var(--dim)}
-.chips{display:flex;flex-wrap:wrap;gap:7px}
-.chip{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px 0 11px;border-radius:999px;background:var(--tile);color:var(--ink);font-weight:600;box-shadow:inset 0 0 0 1px var(--line),0 4px 10px -5px #0003;white-space:nowrap;
+.chips{flex:1;display:flex;flex-wrap:wrap;gap:6px;align-content:space-around}
+.chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px 0 9px;border-radius:999px;background:var(--tile);color:var(--ink);font-size:var(--s);font-weight:600;box-shadow:inset 0 0 0 1px var(--line),0 4px 10px -5px #0003;white-space:nowrap;
   translate:var(--dx,0) var(--dy,0);transition:translate .7s cubic-bezier(.2,1.7,.4,1),rotate .3s var(--ease)}
 .chip::before{content:"";width:9px;height:9px;border-radius:3px;background:var(--c)}
 .chip.drag{position:relative;z-index:9;cursor:grabbing;rotate:-5deg;transition:rotate .3s var(--ease);box-shadow:inset 0 0 0 1px var(--line),0 16px 26px -10px #0006}
@@ -220,12 +226,15 @@ h3{font-size:var(--m);letter-spacing:-.02em;line-height:1.35}
 .side :focus-visible{outline-color:#fff}
 
 /* ---- footer ---- */
-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;padding:18px 2px 34px;font-size:var(--s);color:var(--dim)}
+footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;padding:18px 2px 34px;font-size:var(--s);color:var(--dim)}
+footer a{display:inline-flex;align-items:center;gap:6px;min-height:24px;text-decoration:none;vertical-align:middle}
+footer .ico{width:14px;height:14px}
 
 /* ---- hover, only where a cursor exists ---- */
 @media (hover:hover) and (pointer:fine){
   .t:hover::before,.t:hover::after{opacity:1}
   .links a:hover,.arrows button:hover{background:var(--ink);color:var(--tile)}
+  footer a:hover{color:var(--ink);text-decoration:underline}
   .btn:hover{background:var(--lime);color:#1d1d1f}
   button.pill:hover{rotate:-18deg;background:var(--lime)}
   .mix:hover{background:#0e1024}
@@ -237,17 +246,11 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;pa
   .tools .lbl i{display:inline}
 }
 
-/* ---- small laptop: a wider toolkit keeps every row on one line ---- */
+/* ---- small laptop ---- */
 @media (min-width:1080px) and (max-width:1279px){
-  .bento{grid-template-areas:
-    "in in in in in in in ho ho ho ho ho"
-    "to to to to to to ac ac ac nu nu nu"
-    "wa wa wa ty ty ty ty ty ty si si si"
-    "wa wa wa cw cw cw cw cw cw si si si"
-    "ex ex ex ex ex ex ex ex ed ed ed ed"}
   .ty,.cw{grid-template-columns:repeat(2,minmax(0,1fr))}
   .proj h3{font-size:19px}
-  .nums div:first-child dt,.wins b{font-size:44px}
+  .nums .big,.wins b{font-size:44px}
 }
 
 /* ---- tablet: achievements across, then a 2 x 2 ---- */
@@ -263,11 +266,12 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;pa
       "to to to to ed ed"}
   .intro{padding:28px}
   .house{min-height:300px}
-  .nums dl{grid-template-columns:1.5fr 1fr 1fr;align-items:end;margin-top:0}
-  .nums div:first-child{grid-column:auto;padding:0;border:0}
-  .arrows{display:none}
+  .nums .slide{--third:calc((100% - 44px)/3)}
+  .nums .slide>li{flex-basis:var(--third)}
+  .nums .slide>li:first-child{flex-basis:calc(var(--third)*2 + 22px)}
+  .ach .arrows{display:none}
   .wins{align-items:flex-start;overflow:visible}
-  .wins li{flex:1 1 0;min-width:0}
+  .wins>li{flex:1 1 0}
   .wins b{font-size:38px}
   .wins p{font-size:var(--s)}
   .ty,.cw{grid-template-columns:minmax(0,1fr);align-content:space-between;gap:18px}
@@ -278,11 +282,11 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;pa
   .bento{display:flex;flex-direction:column;--gap:14px}
   .intro{padding:24px 22px}
   .house{height:200px;min-height:0}
-  .nums dl{grid-template-columns:1fr 1fr}
-  .nums div:first-child{grid-column:1/-1}
-  .arrows{display:flex}
+  .nums .slide>li,.nums .slide>li:first-child{flex-basis:100%}
+  .nums b{font-size:32px}
+  .ach .arrows{display:flex}
   .wins{overflow-x:auto;align-items:flex-end}
-  .wins li{flex:0 0 100%}
+  .wins>li{flex:0 0 100%}
   .wins b{font-size:46px}
   .wins p{font-size:var(--m)}
   .jobs{grid-template-columns:minmax(0,1fr);gap:16px}
@@ -315,8 +319,10 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;pa
   .ty,.cw{display:block}
   .ty{background:#fff;color:#1d1d1f;--dim:#636368}
   .btn.main{background:none;color:#1d1d1f}
+  .nums .slide{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start;overflow:visible}
+  .nums b,.nums .big{font-size:18px}
   .wins{overflow:visible;align-items:flex-start}
-  .wins li{flex:1 1 0;min-width:0}
+  .wins>li{flex:1 1 0}
   .wins b{font-size:24px}
 }
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
@@ -327,7 +333,6 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;pa
   <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
   <symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></symbol>
-  <symbol id="i-md" viewBox="0 0 24 24"><path fill="currentColor" d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.77 6.77 0 0 1 6.77-6.82A6.77 6.77 0 0 1 13.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42S14.19 15.54 14.19 12s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75s-1.19-2.58-1.19-5.75.53-5.75 1.19-5.75S24 8.83 24 12z"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></g></symbol>
   <symbol id="i-go" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9"/></symbol>
   <symbol id="i-prev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m14 6-6 6 6 6"/></symbol>
@@ -343,10 +348,8 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;pa
   <header class="top">
     <div class="me"><img src="assets/avatar.webp" alt="" width="40" height="40"><span>RiVeR <b>/ @withrvr</b></span></div>
     <nav aria-label="Profiles"><ul class="links">
-      <li><a href="https://github.com/withrvr" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg class="ico" aria-hidden="true"><use href="#i-gh"/></svg></a></li>
-      <li><a href="https://www.linkedin.com/in/withrvr/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg class="ico" aria-hidden="true"><use href="#i-in"/></svg></a></li>
-      <li><a href="https://withrvr.medium.com" target="_blank" rel="noopener noreferrer" aria-label="Writing on Medium" title="Writing on Medium"><svg class="ico" aria-hidden="true"><use href="#i-md"/></svg></a></li>
       <li><a href="https://x.com/withrvr" target="_blank" rel="noopener noreferrer" aria-label="X" title="X"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></a></li>
+      <li><a href="https://www.linkedin.com/in/withrvr/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg class="ico" aria-hidden="true"><use href="#i-in"/></svg></a></li>
     </ul></nav>
   </header>
 
@@ -387,12 +390,22 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;pa
     </section>
 
     <section class="t nums" aria-labelledby="h-nums">
-      <h2 class="lbl" id="h-nums">At work, in numbers</h2>
-      <dl>
-        <div><dt><span data-count="300,6000">6,000</span>+</dt><dd>loans at once. It used to crash past 300.</dd></div>
-        <div><dt>95%</dt><dd>less batch time</dd></div>
-        <div><dt>80s<span class="sr"> to </span><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg>7s</dt><dd>query under load</dd></div>
-      </dl>
+      <h2 class="lbl" id="h-nums">At work</h2>
+      <ul class="slide" id="work-list" tabindex="0" aria-labelledby="h-nums">
+        <li><b class="big"><span data-count="300,6000">6,000</span>+</b><p>loans at once. It used to crash past 300.</p>
+          <div class="duo"><div><b>95%</b><p>less batch time</p></div><div><b>80s<span class="sr"> to </span><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg>7s</b><p>query under load</p></div></div></li>
+        <li><b class="big">3 + 2</b><p>3 bank and 2 merchant integrations shipped for escrow accounts.</p></li>
+        <li><b>Speech to text, self-hosted</b><p>LLM transcription and translation service in FastAPI.</p></li>
+        <li><b>Rules investors write</b><p>A rule-based policy engine that checks loan risk their way.</p></li>
+        <li><b>AI for every team</b><p>AI microservices and LLM integrations that help teams add AI and work faster.</p></li>
+        <li><b>Linux, kept healthy</b><p>Vulnerabilities cleared from servers, packages and projects. Supervisor, configs, logs and monitoring looked after.</p></li>
+        <li><b>OCR with privacy</b><p>Reads images and PDFs, and masks personal details.</p></li>
+        <li><b>Books that match</b><p>Multi-tenant reconciliation engine, moved to Python.</p></li>
+      </ul>
+      <div class="arrows">
+        <button type="button" data-move="work-list,-1" aria-label="Previous work highlight"><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
+        <button type="button" data-move="work-list,1" aria-label="Next work highlight"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
+      </div>
     </section>
 
     <section class="t exp" aria-labelledby="h-exp">
@@ -409,27 +422,29 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;pa
 
     <section class="t ach" aria-labelledby="h-ach">
       <h2 class="lbl" id="h-ach">Achievements</h2>
-      <ul class="wins" id="wins">
+      <ul class="slide wins" id="wins">
         <li><b>Top 4%</b><p>on Code360, by Coding Ninjas</p><a href="https://www.naukri.com/code360/profile/withrvr" target="_blank" rel="noopener noreferrer">Master badge<svg class="ico" aria-hidden="true"><use href="#i-go"/></svg></a></li>
         <li><b>400+</b><p>problems solved, contest rating 1,563</p><a href="https://leetcode.com/u/withrvr/" target="_blank" rel="noopener noreferrer">LeetCode<svg class="ico" aria-hidden="true"><use href="#i-go"/></svg></a></li>
         <li><b>GFF 2025</b><p>Recognized for the Direct Assignment and Securitization project</p><a href="https://www.linkedin.com/posts/withrvr_finternet-tokenisation-financialinnovation-activity-7382068576091873280-1n9Y/" target="_blank" rel="noopener noreferrer">Global Fintech Festival<svg class="ico" aria-hidden="true"><use href="#i-go"/></svg></a></li>
       </ul>
       <div class="arrows">
-        <button type="button" id="prev" aria-label="Previous achievement"><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
-        <button type="button" id="next" aria-label="Next achievement"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
+        <button type="button" data-move="wins,-1" aria-label="Previous achievement"><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
+        <button type="button" data-move="wins,1" aria-label="Next achievement"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
       </div>
     </section>
 
     <section class="work" aria-labelledby="h-work">
     <h2 class="sr" id="h-work">Projects</h2>
     <article class="t proj wa">
-      <p class="lbl">Project · Python</p>
+      <p class="lbl">Project · 11 Agent Skills</p>
       <h3><a href="https://github.com/withrvr/whatsapp-skills" target="_blank" rel="noopener noreferrer">whatsapp-skills<svg class="ico" aria-hidden="true"><use href="#i-go"/></svg></a></h3>
-      <p class="d">Messy thought in, ready WhatsApp message out. 11 Agent Skills.</p>
-      <div class="phone" aria-hidden="true">
-        <div class="chat"><span class="out">Good morning! My train is stuck, so I'll be about 30 minutes late.</span><span>No problem, see you soon</span></div>
-        <div class="note">tell boss il be late, train stuck</div>
-      </div>
+      <p class="d">Messy thought in, ready WhatsApp message out. Tap the phone.</p>
+      <button type="button" class="phone" id="phone" aria-label="Show another WhatsApp example">
+        <span class="to"><span id="wa-to">Boss</span><em id="wa-n">1/5</em></span>
+        <span class="chat"><span class="out" id="wa-out">Good morning! My train is stuck, so I'll be about 30 minutes late.</span><span class="in" id="wa-in">No problem, see you soon</span></span>
+        <span class="note" id="wa-note">tell boss il be late, train stuck</span>
+      </button>
+      <span class="sr" role="status" id="wa-say"></span>
     </article>
     <article class="t proj ty">
       <div>
@@ -462,11 +477,15 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;pa
 
     <section class="t tools" id="tools" aria-labelledby="h-tools">
       <h2 class="lbl" id="h-tools">Toolkit<i aria-hidden="true"> · pull one, it comes back</i></h2>
-      <ul>
-        <li>Code<ul class="chips" style="--c:#3776ab"><li class="chip">Python</li><li class="chip">FastAPI</li><li class="chip">Django</li></ul></li>
-        <li>Data<ul class="chips" style="--c:#f0803c"><li class="chip">MySQL</li><li class="chip">PostgreSQL</li><li class="chip">MongoDB</li><li class="chip">Redis</li></ul></li>
-        <li>Cloud<ul class="chips" style="--c:#8fbf12"><li class="chip">AWS</li><li class="chip">Docker</li><li class="chip">Linux</li><li class="chip">Nginx</li></ul></li>
-        <li>Daily<ul class="chips" style="--c:#8f8cff"><li class="chip">LLMs</li><li class="chip">Claude Code</li><li class="chip">tmux</li><li class="chip">Lots of .md</li></ul></li>
+      <ul class="chips">
+        <li class="chip" style="--c:#3776ab">Python</li><li class="chip" style="--c:#009688">FastAPI</li><li class="chip" style="--c:#0c7a4f">Django</li><li class="chip" style="--c:#7fae3a">Celery</li>
+        <li class="chip" style="--c:#0089ff">Frappe</li><li class="chip" style="--c:#b7410e">Rust</li><li class="chip" style="--c:#00758f">MySQL</li><li class="chip" style="--c:#4169e1">PostgreSQL</li>
+        <li class="chip" style="--c:#47a248">MongoDB</li><li class="chip" style="--c:#d82c20">Redis</li><li class="chip" style="--c:#ff9900">AWS</li><li class="chip" style="--c:#4285f4">GCP</li>
+        <li class="chip" style="--c:#2496ed">Docker</li><li class="chip" style="--c:#009639">Nginx</li><li class="chip" style="--c:#c2410c">Supervisor</li><li class="chip" style="--c:#8957e5">CI/CD</li>
+        <li class="chip" style="--c:#f05032">Git</li><li class="chip" style="--c:#8f8cff">LLM integration</li><li class="chip" style="--c:#9d5cff">Prompting</li><li class="chip" style="--c:#d97757">Claude Code</li>
+        <li class="chip" style="--c:#7a7a80">Ollama</li><li class="chip" style="--c:#3178c6">TypeScript</li><li class="chip" style="--c:#35c2e0">React</li><li class="chip" style="--c:#1bb91f">tmux</li>
+        <li class="chip" style="--c:#e0b000">Linux cloud servers</li><li class="chip" style="--c:#2f7bff">Setup</li><li class="chip" style="--c:#5a6b7b">WSL local dev</li><li class="chip" style="--c:#0f766e">Maintain</li>
+        <li class="chip" style="--c:#e0a100">Monitor</li><li class="chip" style="--c:#a0522d">Watching logs</li><li class="chip" style="--c:#6e6e73">Lots of .md</li>
       </ul>
     </section>
 
@@ -491,7 +510,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;pa
     </section>
   </main>
 
-  <footer><span>© <span id="year">2026</span> Raghav Rathi</span><span>v4.1.0</span></footer>
+  <footer><span>© <span id="year">2026</span> Raghav Rathi</span><span><a href="https://github.com/withrvr" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-gh"/></svg>github.com/withrvr</a> · v4.1.0</span></footer>
 </div>
 
 <script>
@@ -607,15 +626,49 @@ $$('[data-count]').forEach(function(el){
   }, 1);
 });
 
-/* ---- achievements: the list itself scrolls (swipe works), arrows just move it ---- */
-var wins = $('#wins');
-function turn(by){
-  var step = wins.children[1].offsetLeft - wins.children[0].offsetLeft, n = wins.children.length;
-  var to = (Math.round(wins.scrollLeft / step) + by + n) % n;
-  wins.scrollTo({ left: to * step, behavior: calm() ? 'auto' : 'smooth' });
-}
-$('#prev').addEventListener('click', function(){ turn(-1); });
-$('#next').addEventListener('click', function(){ turn(1); });
+/* ---- sliders: the list itself scrolls (swipe works), arrows move it by one and wrap at the ends ---- */
+$$('[data-move]').forEach(function(btn){
+  var to = btn.dataset.move.split(','), list = document.getElementById(to[0]), by = +to[1];
+  btn.addEventListener('click', function(){
+    var end = list.scrollWidth - list.clientWidth, here = list.dataset.to ? +list.dataset.to : list.scrollLeft;
+    /* where each item can come to rest: several may share the last stop when more than one is visible */
+    var stops = Array.prototype.map.call(list.children, function(li){ return Math.min(end, li.offsetLeft - list.children[0].offsetLeft); })
+      .filter(function(x, i, all){ return !i || x - all[i - 1] > 4; });
+    var now = 0;
+    stops.forEach(function(x, i){ if (Math.abs(x - here) < Math.abs(stops[now] - here)) now = i; });
+    var next = stops[(now + by + stops.length) % stops.length];
+    list.dataset.to = next;                            /* quick clicks count from the target, not from mid-scroll */
+    clearTimeout(list.rest);
+    list.rest = setTimeout(function(){ delete list.dataset.to; }, 700);
+    list.scrollTo({ left: next, behavior: calm() ? 'auto' : 'smooth' });
+  });
+});
+
+/* ---- whatsapp-skills: tap the phone for the next example ---- */
+(function(){
+  var phone = $('#phone'), n = 0;
+  var chats = [                                        /* who, the messy note, the message, their answer */
+    ['Boss', 'tell boss il be late, train stuck', "Good morning! My train is stuck, so I'll be about 30 minutes late.", 'No problem, see you soon'],
+    ['Team', 'mtg moved 4pm, bring laptop', "Hi team, today's meeting is now at *4 PM*. Please bring your laptops.", 'Got it, thanks'],
+    ['Client', 'payment late 2 weeks, be nice', 'Hi! A gentle reminder about the invoice from two weeks ago.', 'Sorry, sending it today'],
+    ['Best friend', 'cant come sat, feel bad', "So sorry, I can't make it on Saturday. Next week, my treat?", 'Only if you bring cake'],
+    ['Landlord', 'tap leaking again, 3rd time', 'Hello, the tap is leaking again. Could you send a plumber this week?', 'Plumber comes tomorrow']];
+  phone.addEventListener('click', function(){
+    n = (n + 1) % chats.length;
+    var c = chats[n], out = $('#wa-out');
+    $('#wa-to').textContent = c[0];
+    $('#wa-n').textContent = n + 1 + '/' + chats.length;
+    $('#wa-note').textContent = c[1];
+    out.textContent = '';                              /* *bold* the way WhatsApp shows it */
+    c[2].split('*').forEach(function(part, i){
+      var el = document.createElement(i % 2 ? 'strong' : 'span');
+      el.style.display = 'inline'; el.textContent = part; out.appendChild(el);
+    });
+    $('#wa-in').textContent = c[3];
+    $('#wa-say').textContent = 'You think: ' + c[1] + '. Message to ' + c[0] + ': ' + c[2].replace(/\*/g, '') + ' Reply: ' + c[3];
+    phone.classList.remove('new'); void phone.offsetWidth; phone.classList.add('new');
+  });
+})();
 
 /* ---- typerush: a small, real typing test ---- */
 (function(){
@@ -729,7 +782,8 @@ $$('.chip').forEach(function(chip){
     sky = g.createLinearGradient(0, 0, 0, hy);
     sky.addColorStop(0, '#0e1024cc'); sky.addColorStop(.6, '#0e102480'); sky.addColorStop(1, '#0e102400');
     g.fillStyle = sky; g.fillRect(0, 0, W, hy);
-    g.fillStyle = m[2]; g.beginPath(); g.arc(W * art.sun, hy - H * (.04 + art.sunY), Math.min(W, H) * art.size, 0, 6.29); g.fill();
+    var R = Math.min(W, H) * art.size;                 /* never cut off at the right edge */
+    g.fillStyle = m[2]; g.beginPath(); g.arc(Math.min(W * art.sun, W - R - 14), hy - H * (.04 + art.sunY), R, 0, 6.29); g.fill();
     art.hills.forEach(function(h, layer){
       g.fillStyle = m[3][layer]; g.beginPath(); g.moveTo(0, H);
       for (x = 0; x <= W + 8; x += 8) {

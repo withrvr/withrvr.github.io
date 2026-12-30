@@ -55,8 +55,8 @@ Product and platform:
 
 - Owned 3 projects, driving database schema decisions and feature work while
   fixing production bugs independently.
-- Built and shipped 2 Tier-1 bank integrations end to end, with idempotent data
-  contracts for critical transactions.
+- Built and shipped 3 bank and 2 merchant integrations for escrow accounts, end to
+  end, with idempotent data contracts for critical transactions.
 - Built a rule-based policy engine that lets investors define their own rules to
   analyze and assess loan risk.
 - Developed cron-driven async workers for event-driven automation, anomaly
@@ -66,12 +66,19 @@ Product and platform:
 
 AI and documents:
 
-- Led the end to end build of a FastAPI speech-to-text and translation service
-  with Gemini API summaries.
+- Built AI microservices and LLM integrations that help other teams add AI and
+  work faster.
+- Led the end to end build of a self-hosted LLM speech-to-text and translation
+  service in FastAPI, with Gemini API summaries.
 - Benchmarked open-source and cloud transcription models and chose Fast Whisper
   for production.
 - Modernized the OCR pipeline with better text extraction, image transformation
   and PII masking for images and PDFs.
+
+Servers and security:
+
+- Cleared vulnerabilities from servers, packages and projects.
+- Maintains and monitors the Linux servers: Supervisor, configs and logs.
 
 ### Software Engineer Intern, HN Web Marketing
 
@@ -102,8 +109,9 @@ advanced Django.
   microservices, Frappe.
 - Databases: MySQL, PostgreSQL, MongoDB, Redis, query optimization, SQL and
   NoSQL.
-- DevOps and cloud: AWS (S3, EC2), GCP (Cloud Storage, VMs), Docker, Nginx,
-  CI/CD, Linux, Git, cron, tmux.
+- DevOps and cloud: setting up, maintaining and monitoring Linux cloud servers,
+  watching logs, AWS (S3, EC2), GCP (Cloud Storage, VMs), Docker, Nginx, Supervisor,
+  CI/CD, Git, cron, tmux, WSL for local dev.
 - AI: LLM integration, prompting, Gemini API, local models with Ollama, Claude
   Code, Agent Skills.
 - Frontend: JavaScript, TypeScript, HTML, CSS, React, Next.js, Tailwind CSS,

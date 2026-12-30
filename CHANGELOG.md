@@ -12,8 +12,10 @@ Everything from the full design review
 
 ### Added
 
-- Results tile, "At work, in numbers", above Side quest in the last column.
-- Role, Resume, Email and copy-address buttons in the hero. GitHub and Medium in the header.
+- "At work" tile above Side quest in the last column: 8 highlights with small arrows, from 6,000+
+  loans at once to bank integrations, speech to text and Linux servers.
+- Tap the WhatsApp phone to see the next of five example messages.
+- Role, Resume, Email and copy-address buttons in the hero. The header keeps X and LinkedIn, and GitHub is in the footer.
 - `/resume` is back. It was lost in 4.0.0.
 - Night mode, switched on at Kame House, with lit windows and stars. Mumbai time beside it.
 - typerush card is a playable typing test.
@@ -27,10 +29,11 @@ Everything from the full design review
   collections-workflow cards, and rows that split in different places. Side quest takes the last
   column of the projects row only.
 - Tablet: achievements across, then projects and Side quest as a 2 x 2.
-- Phone: results and experience come first, projects swipe sideways, and the page is about 20% shorter.
+- Phone: results and experience come first, projects swipe sideways, and the page is shorter.
 - Side quest draws a river with a paper boat. The number under it now decides the picture.
 - Achievements lead with the result, have smaller arrows, can be swiped and no longer move alone.
-- Toolkit is grouped into Code, Data, Cloud and Daily. Chips spring back when released.
+- Toolkit keeps all 19 chips and adds 12 more, such as Django, PostgreSQL, Docker and Supervisor.
+  Chips spring back when released.
 - Motion runs once and rests. Before, 30 animations and the poster never stopped.
 - Inter is served with the site, so Windows, Mac and phones look the same.
 - Poster, chips, achievements and motion code rewritten. README credit and artwork notes corrected.

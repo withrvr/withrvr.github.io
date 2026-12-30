@@ -5,12 +5,14 @@ One small bento-grid page: no framework, no build step, nothing loaded from othe
 
 **Live:** https://withrvr.github.io
 
-![Bento-grid portfolio: name and role beside a small island house, then toolkit, achievements and work results, three projects with a river poster, and experience and education](docs/screenshot.jpg)
+![Bento-grid portfolio: name and role beside a small island house, then toolkit, achievements and work highlights, three projects with a river poster, and experience and education](docs/screenshot.jpg)
 
 ## Things to try
 
 - **Kame House:** press the moon to switch the whole page to night. It is remembered.
+- **whatsapp-skills:** tap the phone for the next example. There are five.
 - **typerush:** click the terminal and type. It is a real test, with speed and accuracy.
+- **At work** and **Achievements:** swipe, or use the small arrows.
 - **Toolkit:** pull a chip anywhere with the mouse. It springs back.
 - **Side quest:** the number is the river. It starts as today's date (DDMM), and the same number always draws the same picture.
 
@@ -33,7 +35,7 @@ HTML order is the phone and screen-reader order. Wider screens place each tile b
 
 | Width | Layout |
 | --- | --- |
-| 1080px and up | 12 columns. Results tile above Side quest in the last column |
+| 1080px and up | 12 columns. Work tile above Side quest in the last column |
 | 621 to 1079px | 6 columns. Achievements across, then projects and Side quest as a 2 x 2 |
 | 620px and below | One column. Projects swipe sideways |
 
@@ -45,6 +47,7 @@ Edit `index.html` and open it in a browser, or run `npm start` for http://localh
 - Keep `llms.txt` and `llms-full.txt` in step. The tests compare the main facts.
 - The current job's length, the Mumbai time and the year update themselves.
 - After a visible change, run `npm run images` to redraw the README screenshot and link preview.
+- To add a work highlight, copy one `<li>` in `#work-list`. For a WhatsApp example, add a line to `chats`.
 - For a release, change the version in `package.json`, `index.html` (footer), this file and `CHANGELOG.md`.
 
 ## Checks

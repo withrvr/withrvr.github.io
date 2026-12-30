@@ -67,7 +67,7 @@ test('headings make a real outline and touch targets are big enough', async ({ p
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   expect(await page.locator('h1').allTextContents()).toEqual(['Raghav Rathi']);
-  expect(await page.locator('h2').allTextContents()).toEqual(['At work, in numbers', 'Experience', 'Achievements', 'Projects', expect.stringContaining('Toolkit'), 'Education', 'Side quest']);
+  expect(await page.locator('h2').allTextContents()).toEqual(['At work', 'Experience', 'Achievements', 'Projects', expect.stringContaining('Toolkit'), 'Education', 'Side quest']);
   const small = await page.locator('main a:not(.proj a), .links a, button').evaluateAll((els) => els.filter((e) => { const r = e.getBoundingClientRect(); return r.width < 24 || r.height < 24; }).map((e) => e.outerHTML.slice(0, 80)));
   expect(small).toEqual([]);
 });
@@ -114,8 +114,12 @@ test('the page, the text versions and the version number agree', async ({ page }
     '1,563', '400+', '4% on Code360', 'Global Fintech Festival 2025',
   ]);
   for (const f of facts) { expect(short).toContain(f); expect(full).toContain(f); }
-  for (const f of ['6,000+', '300', '95%', '80 seconds to 7 seconds']) expect(full).toContain(f);
-  for (const chip of await page.locator('.chip').allTextContents()) if (!/LLMs|Lots/.test(chip)) expect(full).toContain(chip);
+  for (const f of ['6,000+', '300', '95%', '80 seconds to 7 seconds', '3 bank and 2 merchant', 'speech-to-text', 'policy engine', 'Supervisor']) expect(full).toContain(f);
+  expect(await page.locator('.chip').count()).toBeGreaterThanOrEqual(19);
+  for (const chip of await page.locator('.chip').allTextContents()) if (!/Lots/.test(chip)) expect(full.toLowerCase()).toContain(chip.toLowerCase().replace(/^(monitor|maintain)$/, '$1ing').replace('setup', 'setting up').replace('wsl local', 'wsl for local'));
   const person = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
-  for (const url of person.sameAs) await expect(page.locator(`.links a[href="${url}"]`)).toHaveCount(1);
+  for (const url of person.sameAs) expect(full).toContain(url.replace(/\/$/, ''));
+  // header: X and LinkedIn only. GitHub sits in the footer
+  expect(await page.locator('.top .links a').evaluateAll((a) => a.map((e) => e.href))).toEqual(['https://x.com/withrvr', 'https://www.linkedin.com/in/withrvr/']);
+  await expect(page.locator('footer a')).toHaveAttribute('href', 'https://github.com/withrvr');
 });

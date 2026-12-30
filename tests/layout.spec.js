@@ -22,7 +22,7 @@ for (const width of [320, 360, 390, 620, 621, 820, 1079, 1080, 1279, 1280, 1920]
       for (const tile of document.querySelectorAll('.t')) {
         const t = tile.getBoundingClientRect();
         for (const el of tile.querySelectorAll('h1,h2:not(.sr),h3,p,dt,dd,small,strong,.chip,.btn,.pill,.mix,.line,.stat')) {
-          if (el.closest('.wins') || el.closest('.phone')) continue; // these scroll or crop on purpose
+          if (el.closest('.slide') || el.closest('.phone')) continue; // these scroll or crop on purpose, checked below
           const r = el.getBoundingClientRect();
           if (r.width && (r.right > t.right + 1 || r.left < t.left - 1 || r.bottom > t.bottom + 1)) out.push(`${tile.className}: ${el.textContent.trim().slice(0, 30)}`);
         }
@@ -30,11 +30,20 @@ for (const width of [320, 360, 390, 620, 621, 820, 1079, 1080, 1279, 1280, 1920]
       return out;
     });
     expect(cut).toEqual([]);
+    const tight = await page.locator('.slide > li').evaluateAll((all) => all.flatMap((li) => {
+      const r = li.getBoundingClientRect(), top = li.closest('.t').querySelector('.lbl').getBoundingClientRect().bottom;
+      return [...li.querySelectorAll('b, p, a')].filter((el) => {
+        const range = document.createRange(); range.selectNodeContents(el);
+        const b = range.getBoundingClientRect();
+        return b.right > r.right + 1 || b.top < top;
+      }).map((el) => el.textContent);
+    }));
+    expect(tight).toEqual([]);
   });
 }
 
 for (const width of [1080, 1440]) {
-  test(`${width}px: results tile sits above Side quest in the last column`, async ({ page }) => {
+  test(`${width}px: work tile sits above Side quest in the last column`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
     const b = await boxes(page, ['tools', 'ach', 'nums', 'wa', 'ty', 'cw', 'side', 'exp', 'intro', 'house']);
@@ -59,7 +68,7 @@ for (const width of [621, 820, 1079]) {
     expect(near(b.ach.w, b.bento.w)).toBe(true);
     expect(near(b.wa.y, b.ty.y) && near(b.cw.y, b.side.y)).toBe(true);
     expect(near(b.wa.x, b.cw.x) && near(b.ty.x, b.side.x) && near(b.wa.w, b.ty.w)).toBe(true);
-    await expect(page.locator('.arrows')).toBeHidden(); // all three are visible, so there is nothing to page through
+    await expect(page.locator('.ach .arrows')).toBeHidden(); // all three are visible, so there is nothing to page through
     for (const win of await page.locator('.wins li').all()) await expect(win).toBeInViewport({ ratio: 0 });
   });
 }

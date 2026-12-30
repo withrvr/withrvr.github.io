@@ -57,13 +57,47 @@ test('a chip can be pulled away and always springs home', async ({ page }) => {
   await expect.poll(async () => { const b = await chip.boundingBox(); return Math.hypot(b.x - home.x, b.y - home.y); }).toBeLessThan(1);
 });
 
-test('achievement arrows move one at a time and wrap around, and nothing moves alone', async ({ page }) => {
+for (const [id, what, count] of [['wins', 'achievement', 3], ['work-list', 'work highlight', 8]]) test(`${what} arrows move one at a time and wrap around, and nothing moves alone`, async ({ page }) => {
   await page.goto('/');
-  const at = () => page.locator('#wins').evaluate((el) => Math.round(el.scrollLeft / (el.children[1].offsetLeft - el.children[0].offsetLeft)));
-  for (const want of [1, 2, 0]) { await page.click('#next'); await expect.poll(at).toBe(want); await page.waitForTimeout(500); }
-  await page.click('#prev'); await expect.poll(at).toBe(2);
+  const at = () => page.locator(`#${id}`).evaluate((el) => Math.round(el.scrollLeft / (el.children[1].offsetLeft - el.children[0].offsetLeft)));
+  const next = page.getByRole('button', { name: `Next ${what}` }), prev = page.getByRole('button', { name: `Previous ${what}` });
+  for (const want of [...Array(count).keys()].slice(1).concat(0)) { await next.click(); await expect.poll(at).toBe(want); await page.waitForTimeout(500); }
+  await prev.click(); await expect.poll(at).toBe(count - 1);
   await page.waitForTimeout(5500);
-  expect(await at()).toBe(2);
+  expect(await at()).toBe(count - 1);
+});
+
+test('tablet: work arrows reach every highlight and wrap around', async ({ page }) => {
+  await page.setViewportSize({ width: 820, height: 1000 });
+  await page.goto('/');
+  const list = page.locator('#work-list'), next = page.getByRole('button', { name: 'Next work highlight' }), seen = new Set();
+  for (let i = 0; i < 6; i++) {
+    for (const t of await list.evaluate((el) => { const a = el.getBoundingClientRect(); return [...el.children].filter((li) => { const r = li.getBoundingClientRect(); return r.left >= a.left - 1 && r.right <= a.right + 1; }).map((li) => li.querySelector('p').textContent); })) seen.add(t);
+    await next.click(); await page.waitForTimeout(900);
+  }
+  expect(seen.size).toBe(8);
+  expect(await list.evaluate((el) => el.scrollLeft)).toBe(0);
+});
+
+for (const width of [320, 390, 820, 1080, 1440]) test(`${width}px: tapping the WhatsApp phone shows every example without moving the page`, async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width, height: 900 });
+  await page.goto('/');
+  const phone = page.getByRole('button', { name: 'Show another WhatsApp example' });
+  const height = () => page.evaluate(() => document.documentElement.scrollHeight);
+  const before = await height(), seen = new Set();
+  for (let i = 1; i <= 5; i++) {
+    await expect(page.locator('#wa-n')).toHaveText(`${i}/5`);
+    seen.add(await page.locator('#wa-out').textContent());
+    // the sticky note never hides the chat
+    expect(await page.evaluate(() => document.querySelector('#wa-note').getBoundingClientRect().top - document.querySelector('#wa-in').getBoundingClientRect().bottom)).toBeGreaterThanOrEqual(0);
+    expect(await height()).toBe(before);
+    if (i % 2) await phone.click(); else { await phone.focus(); await page.keyboard.press('Enter'); }
+    await expect(page.locator('#wa-say')).toContainText('Message to');
+  }
+  expect(seen.size).toBe(5);
+  await expect(page.locator('#wa-to')).toHaveText('Boss');
+  expect(page.context().pages()).toHaveLength(1); // the project link behind it stays closed
 });
 
 test('the typing test can be played, scored and replayed', async ({ page }) => {

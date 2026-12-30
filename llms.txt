@@ -10,7 +10,9 @@ testing, planning, architecture and implementation.
 
 At work: a loan pipeline that crashed past 300 concurrent loans now handles
 6,000+, a batch job runs in 95% less time, and a slow query went from 80 seconds
-to 7 seconds.
+to 7 seconds. Also 3 bank and 2 merchant integrations for escrow accounts, a
+self-hosted speech-to-text and translation service, a rule-based policy engine,
+and looking after Linux servers.
 
 For the detailed version (work, every project, skills, writing, achievements and
 education), read [llms-full.txt](https://withrvr.github.io/llms-full.txt).
