@@ -73,6 +73,18 @@ for (const width of [621, 820, 1079]) {
   });
 }
 
+for (const width of [320, 344, 360, 375, 384, 393, 412, 430, 621, 1440]) {
+  test(`${width}px: Resume, Email me and copy share one row`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/');
+    const row = await page.locator('.cta .btn').evaluateAll((all) => all.map((e) => { const r = e.getBoundingClientRect(); return { y: r.top, right: r.right, h: r.height, tight: e.scrollWidth > e.clientWidth + 1 }; }));
+    const inner = await page.locator('.cta').evaluate((e) => e.getBoundingClientRect().right);
+    expect(row).toHaveLength(3);
+    expect(new Set(row.map((r) => Math.round(r.y))).size).toBe(1);
+    for (const r of row) { expect(r.right).toBeLessThanOrEqual(inner + .5); expect(r.h).toBeGreaterThanOrEqual(38); expect(r.tight).toBe(false); }
+  });
+}
+
 test('phone: short page, work comes before toys, projects swipe sideways', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');

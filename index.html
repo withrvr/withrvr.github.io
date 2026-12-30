@@ -99,10 +99,11 @@ h1{font-size:clamp(44px,5.4vw,76px);line-height:.95;letter-spacing:-.06em}
 .tag{margin:18px 0 6px;font-size:clamp(17px,1.5vw,20px);font-weight:600;letter-spacing:-.025em;line-height:1.45}
 .tag span{background:linear-gradient(transparent 62%,var(--mark) 62% 94%,transparent 0);-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .bio{color:var(--dim);max-width:56ch}
-.cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;background:var(--soft);font-weight:600;text-decoration:none;transition:background .2s,color .2s}
+.cta{display:flex;gap:8px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;padding:0 16px;border-radius:999px;background:var(--soft);font-size:15px;font-weight:600;white-space:nowrap;text-decoration:none;transition:background .2s,color .2s}
 .btn.main{background:var(--ink);color:var(--tile)}
-.btn.sq{width:44px;padding:0}
+.btn.sq{width:40px;padding:0;flex:none}
+.btn .ico{width:17px;height:17px}
 
 /* ---- Kame House ---- */
 .house{grid-area:ho;padding:0;overflow:hidden;container-type:size;background:#3a4fa8;--glow:transparent}
@@ -158,8 +159,7 @@ h3{font-size:var(--m);letter-spacing:-.02em;line-height:1.35}
 .slide>li{flex:0 0 100%;min-width:0;scroll-snap-align:start}
 .wins b{display:block;font-size:clamp(44px,3.7vw,54px);font-weight:700;letter-spacing:-.06em;line-height:1.05}
 .wins p{margin:6px 0 10px;line-height:1.45;color:var(--dim)}
-.wins a{display:inline-flex;align-items:center;gap:6px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--leaf)}
-.wins .ico{width:14px;height:14px}
+.wins a{display:inline-flex;align-items:center;gap:7px;padding-bottom:3px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--leaf)}
 
 /* ---- projects ---- */
 .work{display:contents}
@@ -169,7 +169,7 @@ h3{font-size:var(--m);letter-spacing:-.02em;line-height:1.35}
 .proj h3 a::after{content:"";position:absolute;inset:0;z-index:1;border-radius:var(--r)}
 .proj h3 a:focus-visible{outline:0;box-shadow:none}
 .proj:has(h3 a:focus-visible){outline:2px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 7px #c3f53cb3}
-.proj h3 .ico{width:22px;height:22px;padding:4px;border-radius:50%;background:#80808030;transition:rotate .35s var(--ease),background .3s,color .3s}
+.proj h3 .ico,.wins .ico{width:22px;height:22px;padding:4px;border-radius:50%;background:#80808030;transition:rotate .35s var(--ease),background .3s,color .3s}
 .proj .d{margin-top:6px;line-height:1.45;color:var(--dim)}
 .wa{grid-area:wa;background:var(--mint);display:flex;flex-direction:column}
 .ty{grid-area:ty;background:var(--navy);color:#f5f5f7;--dim:#b4b8d8;--glow:#ffffff17;--rim:#c3f53c99}
@@ -208,12 +208,14 @@ h3{font-size:var(--m);letter-spacing:-.02em;line-height:1.35}
 /* ---- toolkit ---- */
 .tools{grid-area:to;display:flex;flex-direction:column}
 .tools.up{z-index:5}
-.tools .lbl i{display:none}
 .chips{flex:1;display:flex;flex-wrap:wrap;gap:6px;align-content:space-around}
 .chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px 0 9px;border-radius:999px;background:var(--tile);color:var(--ink);font-size:var(--s);font-weight:600;box-shadow:inset 0 0 0 1px var(--line),0 4px 10px -5px #0003;white-space:nowrap;
   translate:var(--dx,0) var(--dy,0);transition:translate .7s cubic-bezier(.2,1.7,.4,1),rotate .3s var(--ease)}
+.chip{touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.chip.hop{animation:hop .55s var(--wait) var(--ease)}
+@keyframes hop{35%{transform:translateY(calc(var(--high)*-1)) rotate(-5deg)}70%{transform:translateY(2px) rotate(2deg)}}
 .chip::before{content:"";width:9px;height:9px;border-radius:3px;background:var(--c)}
-.chip.drag{position:relative;z-index:9;cursor:grabbing;rotate:-5deg;transition:rotate .3s var(--ease);box-shadow:inset 0 0 0 1px var(--line),0 16px 26px -10px #0006}
+.chip.drag{animation:none;position:relative;z-index:9;cursor:grabbing;rotate:-5deg;transition:rotate .3s var(--ease);box-shadow:inset 0 0 0 1px var(--line),0 16px 26px -10px #0006}
 
 /* ---- side quest ---- */
 .side{grid-area:si;display:flex;flex-direction:column;justify-content:space-between;min-height:250px;background:#0e1024;color:#fff;overflow:hidden;--glow:transparent;--rim:#c3f53c99}
@@ -236,14 +238,42 @@ footer .ico{width:14px;height:14px}
   .links a:hover,.arrows button:hover{background:var(--ink);color:var(--tile)}
   footer a:hover{color:var(--ink);text-decoration:underline}
   .btn:hover{background:var(--lime);color:#1d1d1f}
-  .lamp:hover{rotate:-18deg;background:var(--lime)}
+  .lamp:hover{background:var(--lime)}
   .mix:hover{background:#0e1024}
   .proj:hover{transform:translateY(-4px);box-shadow:0 30px 50px -22px #00000047}
-  .proj:hover h3 .ico{rotate:45deg;background:var(--lime);color:#1d1d1f}
+  .proj:hover h3 .ico,.wins a:hover .ico{background:var(--lime);color:#1d1d1f}
   .proj:hover .phone{translate:0 -8px}
-  .chip{cursor:grab;user-select:none}
+  .chip{cursor:grab}
   .chip:not(.drag):hover{rotate:-3deg}
-  .tools .lbl i{display:inline}
+}
+
+/* ---- each icon has a small move of its own on hover, focus and tap (.play) ---- */
+@media (prefers-reduced-motion:no-preference){
+  .btn,.links a,.arrows button,.wins a,.mix,.lamp,footer a{transition:background .2s,color .2s,scale .25s var(--ease),translate .25s var(--ease),rotate .5s var(--ease)}
+  :is(.btn,.links a,.arrows button,.mix,footer a) .ico{transition:rotate .4s var(--ease),translate .3s var(--ease),scale .3s var(--ease)}
+  .btn.main,.wins a{--turn:45deg}
+  .btn{--turn:-10deg;--up:-2px}
+  .btn.main{--up:0px}
+  .btn.sq{--turn:0deg;--up:0px;--grow:1.18}
+  .links a{--turn:-10deg;--grow:1.15}
+  .mix{--turn:180deg}
+  footer a{--turn:-14deg;--grow:1.15}
+  .arrows [data-move$="-1"]{--side:-2px}
+  .arrows [data-move$=",1"]{--side:2px}
+  :is(.btn,.links a,.arrows button,.wins a,.mix,footer a):is(:focus-visible,.play) .ico{rotate:var(--turn,0deg);translate:var(--side,0) var(--up,0);scale:var(--grow,1)}
+  .proj h3 a:is(:focus-visible,.play) .ico{rotate:45deg}
+  .lamp.play{rotate:-18deg}
+  .arrows button:is(:active,.play) .ico{translate:calc(var(--side)*2.5) 0}
+  :is(.btn,.links a,.arrows button,.mix,.lamp):active{scale:.92}
+  .btn.ok .ico{animation:tick .45s var(--ease)}
+}
+@keyframes tick{from{scale:.3;rotate:-40deg}}
+.play:is(.wins a,.proj h3 a) .ico{background:var(--lime);color:#1d1d1f}
+@media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
+  :is(.btn,.links a,.arrows button:not(:active,.play),.wins a,.mix,footer a):hover .ico{rotate:var(--turn,0deg);translate:var(--side,0) var(--up,0);scale:var(--grow,1)}
+  .proj:hover h3 .ico{rotate:45deg}
+  .lamp:hover{rotate:-18deg}
+  .btn:hover{translate:0 -2px}
 }
 
 /* ---- small laptop ---- */
@@ -281,6 +311,10 @@ footer .ico{width:14px;height:14px}
 @media (max-width:620px){
   .bento{display:flex;flex-direction:column;--gap:14px}
   .intro{padding:24px 22px}
+  .cta{gap:6px}
+  .btn{height:38px;padding:0 13px;gap:6px;font-size:14px}
+  .btn.sq{width:38px}
+  .btn .ico{width:16px;height:16px}
   .house{height:200px;min-height:0}
   .nums .slide>li,.nums .slide>.wide{flex-basis:100%}
   .nums b{font-size:32px}
@@ -299,7 +333,7 @@ footer .ico{width:14px;height:14px}
   .work::-webkit-scrollbar{display:none}
   .work .proj{flex:0 0 min(88%,340px);scroll-snap-align:start}
 }
-@media (max-width:359px){.me b{display:none}.links a{width:36px}}
+@media (max-width:359px){.me b{display:none}.links a{width:36px}.intro{padding:22px 18px}.btn{padding:0 11px;font-size:13px}}
 
 /* ---- calmer, and on paper ---- */
 @media (prefers-reduced-motion:reduce){
@@ -307,7 +341,7 @@ footer .ico{width:14px;height:14px}
   .proj:hover{transform:none}
   .proj:hover .phone{translate:none}
   .scene{translate:none}
-  .chip:not(.drag):hover,.lamp:hover{rotate:none}
+  .chip:not(.drag):hover{rotate:none}
 }
 @media print{
   body{background:#fff}
@@ -473,7 +507,7 @@ footer .ico{width:14px;height:14px}
     </section>
 
     <section class="t tools" id="tools" aria-labelledby="h-tools">
-      <h2 class="lbl" id="h-tools">Toolkit<i aria-hidden="true"> · pull one, it comes back</i></h2>
+      <h2 class="lbl" id="h-tools">Toolkit<i aria-hidden="true"> · tap or pull one</i></h2>
       <ul class="chips">
         <li class="chip" style="--c:#3776ab">Python</li><li class="chip" style="--c:#009688">FastAPI</li><li class="chip" style="--c:#0c7a4f">Django</li><li class="chip" style="--c:#7fae3a">Celery</li>
         <li class="chip" style="--c:#0089ff">Frappe</li><li class="chip" style="--c:#b7410e">Rust</li><li class="chip" style="--c:#00758f">MySQL</li><li class="chip" style="--c:#4169e1">PostgreSQL</li>
@@ -506,7 +540,7 @@ footer .ico{width:14px;height:14px}
     </section>
   </main>
 
-  <footer><span>© <span id="year">2026</span> Raghav Rathi</span><span><a href="https://github.com/withrvr" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-gh"/></svg>github.com/withrvr</a> · v4.1.1</span></footer>
+  <footer><span>© <span id="year">2026</span> Raghav Rathi</span><span><a href="https://github.com/withrvr" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-gh"/></svg>github.com/withrvr</a> · v4.1.2</span></footer>
 </div>
 
 <script>
@@ -566,6 +600,15 @@ $('#bento').addEventListener('pointermove', function(e){
   });
 });
 
+/* ---- a tap plays the hover move ---- */
+document.addEventListener('click', function(e){
+  var el = e.target.closest('.btn,.links a,.arrows button,.wins a,.mix,.lamp,.proj h3 a,footer a');
+  if (!el) return;
+  el.classList.add('play');
+  clearTimeout(el.rest);
+  el.rest = setTimeout(function(){ el.classList.remove('play'); }, 450);
+});
+
 /* ---- copy the email address ---- */
 $('#copy').addEventListener('click', function(){
   var btn = this, icon = btn.querySelector('use'), mail = btn.dataset.mail;
@@ -573,7 +616,8 @@ $('#copy').addEventListener('click', function(){
     $('#copied').textContent = text;
     btn.title = text;
     icon.setAttribute('href', ok ? '#i-ok' : '#i-copy');
-    setTimeout(function(){ icon.setAttribute('href', '#i-copy'); btn.title = 'Copy email address'; $('#copied').textContent = ''; }, 2500);
+    btn.classList.toggle('ok', ok);
+    setTimeout(function(){ icon.setAttribute('href', '#i-copy'); btn.title = 'Copy email address'; btn.classList.remove('ok'); $('#copied').textContent = ''; }, 2500);
   }
   function failed(){ done('Could not copy. The address is ' + mail, false); }
   if (!navigator.clipboard) return failed();
@@ -744,26 +788,50 @@ $$('.slide').forEach(function(list){                    /* a finger or wheel tak
   }, .6);
 })();
 
-/* ---- toolkit: pull a chip anywhere, it springs home. Mouse and pen only, so touch keeps scrolling ---- */
-$$('.chip').forEach(function(chip){
-  var x0, y0, on = false;
-  chip.addEventListener('pointerdown', function(e){
-    if (e.button !== 0 || e.pointerType === 'touch') return;
-    on = true; x0 = e.clientX; y0 = e.clientY;
-    chip.setPointerCapture(e.pointerId);
-    chip.classList.add('drag'); $('#tools').classList.add('up');
-  });
-  chip.addEventListener('pointermove', function(e){
+/* ---- toolkit: pull a chip and it springs home, tap one and its neighbours hop.
+   On touch a pull starts sideways, so swiping up or down still scrolls ---- */
+$$('.chip').forEach(function(chip, i, all){
+  var x0, y0, down = false, on = false, moved = false;
+  function stop(){
+    down = false;
     if (!on) return;
-    chip.style.setProperty('--dx', e.clientX - x0 + 'px');
-    chip.style.setProperty('--dy', e.clientY - y0 + 'px');
-  });
-  chip.addEventListener('lostpointercapture', function(){
     on = false;
     chip.classList.remove('drag');
     chip.style.removeProperty('--dx'); chip.style.removeProperty('--dy');
     setTimeout(function(){ if (!$('.chip.drag')) $('#tools').classList.remove('up'); }, 700);
+  }
+  chip.addEventListener('pointerdown', function(e){
+    moved = false;
+    if (e.button !== 0) return;
+    down = true; x0 = e.clientX; y0 = e.clientY;
+    chip.setPointerCapture(e.pointerId);
   });
+  chip.addEventListener('pointermove', function(e){
+    if (!down) return;
+    var x = e.clientX - x0, y = e.clientY - y0;
+    if (!on && (e.pointerType === 'touch' ? Math.abs(x) > 5 && Math.abs(x) > Math.abs(y) : Math.hypot(x, y) > 3)) {
+      on = moved = true;
+      chip.classList.add('drag'); $('#tools').classList.add('up');
+    }
+    if (!on) return;
+    chip.style.setProperty('--dx', x + 'px');
+    chip.style.setProperty('--dy', y + 'px');
+  });
+  chip.addEventListener('lostpointercapture', stop);
+  chip.addEventListener('touchmove', function(e){ if (on && e.cancelable) e.preventDefault(); }, { passive: false });
+  chip.addEventListener('click', function(){
+    if (moved || calm()) return;
+    var a = chip.getBoundingClientRect();
+    all.forEach(function(c){
+      var b = c.getBoundingClientRect(), far = Math.hypot(b.left + b.width / 2 - a.left - a.width / 2, b.top - a.top);
+      if (far > 190) return;
+      c.classList.remove('hop'); void c.offsetWidth;
+      c.style.setProperty('--high', 11 - far / 20 + 'px');
+      c.style.setProperty('--wait', far * 1.1 + 'ms');
+      c.classList.add('hop');
+    });
+  });
+  chip.addEventListener('animationend', function(){ chip.classList.remove('hop'); });
 });
 
 /* ---- side quest: a river, a sun and a paper boat. The date picks today's river, Shuffle picks another.

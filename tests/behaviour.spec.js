@@ -38,7 +38,76 @@ test('phone: a swipe that starts on a chip still scrolls the page', async ({ bro
   await expect.poll(async () => before - await page.evaluate(() => scrollY)).toBeGreaterThan(100);
 });
 
-test('a chip can be pulled away and always springs home', async ({ page }) => {
+test('phone: a chip can be pulled sideways, springs home, and the page stays still', async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 360, height: 780 }, hasTouch: true, isMobile: true });
+  const page = await context.newPage();
+  await page.goto('/');
+  await page.locator('.tools').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(900);
+  const chip = page.locator('.chip').nth(3), home = await chip.boundingBox(), before = await page.evaluate(() => scrollY);
+  const cdp = await context.newCDPSession(page), x = home.x + 15, y = home.y + 12;
+  const touch = (type, px, py) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: px, y: py }] });
+  await touch('touchStart', x, y);
+  for (let i = 1; i <= 10; i++) { await touch('touchMove', x + i * 12, y); await page.waitForTimeout(16); }
+  for (let i = 1; i <= 10; i++) { await touch('touchMove', x + 120, y - i * 10); await page.waitForTimeout(16); } // then up, still held
+  await expect(chip).toHaveClass(/drag/);
+  await expect.poll(async () => { const b = await chip.boundingBox(); return b.x - home.x > 90 && home.y - b.y > 70; }).toBe(true);
+  await touch('touchEnd');
+  await expect.poll(async () => { const b = await chip.boundingBox(); return Math.hypot(b.x - home.x, b.y - home.y); }).toBeLessThan(1);
+  expect(await page.evaluate(() => scrollY)).toBe(before);
+  await context.close();
+});
+
+test('phone: tapping a chip makes it and its neighbours hop, then all rest', async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 360, height: 780 }, hasTouch: true, isMobile: true });
+  const page = await context.newPage();
+  await page.goto('/');
+  await page.locator('.tools').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(900);
+  await page.locator('.chip').nth(8).tap();
+  await expect(page.locator('.chip').nth(8)).toHaveClass(/hop/);
+  const hopping = await page.locator('.chip.hop').count();
+  expect(hopping).toBeGreaterThan(3);
+  expect(hopping).toBeLessThan(31);
+  await expect(page.locator('.chip.hop')).toHaveCount(0);
+  await context.close();
+});
+
+test('every button and arrow moves its icon on hover, and settles again @firefox', async ({ page }) => {
+  await page.goto('/');
+  const move = (el) => el.evaluate((e) => { const s = getComputedStyle(e.matches('.lamp') ? e : e.querySelector('.ico')); return [s.rotate, s.translate, s.scale].join(' '); });
+  for (const sel of ['.btn.main', '.btn:nth-child(2)', '#copy', '.wins a >> nth=0', '.ach .arrows button >> nth=0', '.ach .arrows button >> nth=1', '.nums .arrows button >> nth=1', '#shuffle', '#lamp-switch', '.links a >> nth=0', '.links a >> nth=1', 'footer a']) {
+    const el = page.locator(sel);
+    await el.scrollIntoViewIfNeeded();
+    const still = await move(el);
+    await el.hover();
+    await expect.poll(() => move(el), sel).not.toBe(still);
+    await page.mouse.move(700, 5);
+    await expect.poll(() => move(el), sel).toBe(still);
+  }
+  // achievements use the same round arrow and the same turn as the projects
+  await page.locator('.wins a').first().hover();
+  await expect(page.locator('.wins a .ico').first()).toHaveCSS('rotate', '45deg');
+  await expect(page.locator('.wins a .ico').first()).toHaveCSS('background-color', 'rgb(195, 245, 60)');
+});
+
+test('phone: a tap plays the same move', async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 360, height: 780 }, hasTouch: true, isMobile: true });
+  const page = await context.newPage();
+  await page.goto('/');
+  const next = page.getByRole('button', { name: 'Next achievement' });
+  await next.scrollIntoViewIfNeeded();
+  await next.locator('.ico').evaluate((e) => { // note the furthest the arrow gets
+    window.far = 0;
+    (function look() { window.far = Math.max(window.far, parseFloat(getComputedStyle(e).translate) || 0); requestAnimationFrame(look); })();
+  });
+  await next.tap();
+  await expect.poll(() => page.evaluate(() => window.far)).toBeGreaterThan(4);
+  await expect(next).not.toHaveClass(/play/);
+  await context.close();
+});
+
+test('a chip can be pulled away and always springs home @firefox', async ({ page }) => {
   await page.goto('/');
   const chip = page.locator('.chip').first(), home = await chip.boundingBox();
   const grab = [home.x + 20, home.y + 15];
@@ -242,6 +311,12 @@ test('reduced motion: nothing slides, lifts or zooms, even when switched on late
   await expect(page.locator('.ty')).toHaveCSS('transform', 'none');
   await page.locator('#house').hover({ position: { x: 20, y: 20 } });
   await expect(page.locator('.scene')).toHaveCSS('translate', 'none');
+  for (const sel of ['.btn.main', '#copy', '.wins a >> nth=0', '#shuffle', '.links a >> nth=0']) {
+    await page.locator(sel).hover();
+    await expect(page.locator(sel).locator('.ico')).toHaveCSS('rotate', 'none');
+  }
+  await page.locator('.chip').first().click();
+  await expect(page.locator('.chip.hop')).toHaveCount(0);
   await page.locator('#side').hover({ position: { x: 20, y: 200 } });
   const shot = () => page.locator('#side canvas').evaluate((c) => c.toDataURL());
   const first = await shot();

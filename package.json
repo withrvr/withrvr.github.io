@@ -1,6 +1,6 @@
 {
   "name": "withrvr.github.io",
-  "version": "4.1.1",
+  "version": "4.1.2",
   "private": true,
   "description": "Raghav Rathi's portfolio. The site itself has no dependencies and no build step; these are only for checks and images.",
   "license": "MIT",

@@ -5,6 +5,20 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [4.1.2] - 2026-12-30
+
+### Added
+
+- Toolkit works on touch: pull a chip sideways and it springs back, tap one and its neighbours hop.
+  Swiping up or down over the chips still scrolls the page.
+- Every button and arrow has its own small move, like the project arrows: Resume, Email, copy,
+  achievement links, slider arrows, Shuffle, light switch, and the header and footer links. On touch
+  the move plays on tap. With reduced motion only the colours change.
+
+### Fixed
+
+- Resume, Email me and copy stay on one row on phones, down to 320px. The buttons are smaller.
+
 ## [4.1.1] - 2026-12-30
 
 ### Changed

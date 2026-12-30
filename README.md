@@ -1,4 +1,4 @@
-# Raghav Rathi ~ Software Engineer (v4.1.1)
+# Raghav Rathi ~ Software Engineer (v4.1.2)
 
 Personal portfolio of **Raghav Rathi**, RiVeR / [@withrvr](https://github.com/withrvr).
 One small bento-grid page: no framework, no build step, nothing loaded from other sites.
@@ -13,7 +13,7 @@ One small bento-grid page: no framework, no build step, nothing loaded from othe
 - **whatsapp-skills:** tap the phone for the next example. There are five.
 - **typerush:** click the terminal and type. It is a real test, with speed and accuracy.
 - **At work** and **Achievements:** swipe, or use the small arrows.
-- **Toolkit:** pull a chip anywhere with the mouse. It springs back.
+- **Toolkit:** pull a chip and it springs back. Tap one and its neighbours hop. On a phone, pull sideways.
 - **Side quest:** a new river every day. Shuffle draws another.
 
 ## Files
